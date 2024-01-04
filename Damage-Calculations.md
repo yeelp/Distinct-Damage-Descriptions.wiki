@@ -17,7 +17,12 @@ DDD does a bunch of things at each individual step of damage calculation. Damage
 - DDD removes the attribute modifiers for armor and armor toughness that is granted the player earlier.
 - DDD then gather mob resistances. It fires a GatherDefensesEvent which allows these resistances to be altered for this calculation. DDD then notes all DDD specific enchantments. It first applies immunities and removes any damage from the damage map for immunities the defender has. It then applies the resistances to the remaining damage. an 80% Slashing resistance will reduce remaining Slashing damage by 80% for example.
     - Brute Force will reduce resistances by 10% per level of Brute Force for this part of the calculation.
+
+      ![](https://raw.githubusercontent.com/yeelp/Distinct-Damage-Descriptions/master/images/135586255-60bcdb3f-ad49-4d4f-9285-d8277143dce3.gif)
     - Sly Strike will ignore immunities.
+
+      ![](https://raw.githubusercontent.com/yeelp/Distinct-Damage-Descriptions/master/images/135586943-a61d1c8a-cc8b-4b40-87bf-9ec91c3fded1.gif)
 - DDD will have the final damage at this point. It fires an UpdateAdaptiveResistanceEvent to see if DDD should run the adaptive resistance calculations.
     - If DDD should run adaptive resistance calculations, it passes the damage types being inflicted to the mob resistances, which updates the adaptive resistances of the mob accordingly; increasing the resistance to each type by the adaptive amount, which may have been altered by the event.
+      ![](https://cdn.modrinth.com/data/jU1Kqlqz/images/10d2b8e5ee9f4a0768182d55a49524b41eabedee.gif)
 - DDD notes the resulting damage and whether weaknesses, resistances, or immunities were hit. It uses these for creating sounds and particles, which it creates now.
