@@ -4,7 +4,7 @@ An IDDDDamageType is a CraftTweaker representation of a DDD damage type.
 It might be required for you to import the package if you encounter any issues (like casting a Array), so better be safe that sorry and add the import
 
 ```zenscript
-import mods.ddd.damagetypes.IDDDDamageType
+import mods.ddd.damagetypes.IDDDDamageType;
 ```
 
 ### How to Get One
