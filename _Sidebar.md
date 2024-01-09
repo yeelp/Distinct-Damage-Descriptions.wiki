@@ -4,7 +4,8 @@
 ***
 
 ### [CraftTweaker](https://github.com/yeelp/Distinct-Damage-Descriptions/wiki/CraftTweaker)
-#### [IDDDDamageType](https://github.com/yeelp/Distinct-Damage-Descriptions/wiki/IDDDDamageType)
-#### [IDamageDistribution](https://github.com/yeelp/Distinct-Damage-Descriptions/wiki/IDamageDistribution)
+#### Types
+##### [IDDDDamageType](https://github.com/yeelp/Distinct-Damage-Descriptions/wiki/IDDDDamageType)
+##### [IDamageDistribution](https://github.com/yeelp/Distinct-Damage-Descriptions/wiki/IDamageDistribution)
 
 ***
