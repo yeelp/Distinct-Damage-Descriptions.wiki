@@ -1,5 +1,5 @@
 ### [Home](https://github.com/yeelp/Distinct-Damage-Descriptions/wiki)
 ### [Config](https://github.com/yeelp/Distinct-Damage-Descriptions/wiki/Config)
-### CraftTweaker
+### [CraftTweaker](https://github.com/yeelp/Distinct-Damage-Descriptions/wiki/CraftTweaker)
 #### [IDDDDamageType](https://github.com/yeelp/Distinct-Damage-Descriptions/wiki/IDDDDamageType)
 #### [IDamageDistribution](https://github.com/yeelp/Distinct-Damage-Descriptions/wiki/IDamageDistribution)
