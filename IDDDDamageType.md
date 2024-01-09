@@ -18,6 +18,10 @@ The most common way to get a damage type is to use DDD's damage type bracket han
 
 ### What Can You Do With It?
 DDD damage types have no ZenSetters, only ZenGetters, which can let you learn a bit more information about the type. Typically, this will be used when iterating over a list of unknown types.
+
+### Methods
+
+#### ZenGetters
 | ZenGetter | Return Type | Notes |
 |:----------|:------------|:------|
 |internalName|string      |This is the internal type name, with the "ddd_" prefix|
