@@ -14,7 +14,7 @@ val dist = {
    <dddtype:poison> : 0.5
 } as IDDDBaseMap;
 ```
-
+(Technically, since this is a map and not a damage distribution, the float values *don't* need to add up to 1! However, if you intend to use this to subvert the distribution restrictions, you're on your own!)
 
 ### What can you do with it?
 IDDDBaseMaps are standard ZenScript [Associative Arrays](https://docs.blamejared.com/1.12/en/AdvancedFunctions/Associative_Arrays), so anything you can do with those, you can do with these! Most importantly, you can iterate over the key-value pairs.
