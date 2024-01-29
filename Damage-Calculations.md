@@ -33,3 +33,5 @@ DDD does a bunch of things at each individual step of damage calculation. Damage
 |Weakness   |![](https://raw.githubusercontent.com/yeelp/Distinct-Damage-Descriptions/master/src/main/resources/assets/distinctdamagedescriptions/textures/particle/weakness_shield.png)|`distintdamagedescriptions:weakness_hit`|
 |Resistance |![](https://raw.githubusercontent.com/yeelp/Distinct-Damage-Descriptions/master/src/main/resources/assets/distinctdamagedescriptions/textures/particle/resist_shield.png)|`distinctdamagedescriptions:resist_ding` or `distinctdamagedescriptions:high_resist_hit` if resistance reduced damage for at least one damage type to zero|
 |Immunity   |![](https://raw.githubusercontent.com/yeelp/Distinct-Damage-Descriptions/master/src/main/resources/assets/distinctdamagedescriptions/textures/particle/immunity_shield.png)|`distinctdamagedescriptions:immunity_hit`|
+
+By default, if a mob took no damage from an attack and was immune to some damage type inflicted, the mob takes no knockback.
