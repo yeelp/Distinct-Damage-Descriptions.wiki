@@ -1,6 +1,6 @@
 An ICustomDistribution is what is created through ContentTweaker's Distribution Builder System.
 
-Currently not much functionality exists for this and it not possible to obtain in ZenScript.
+Currently not much functionality exists for this and it is not possible to obtain in ZenScript.
 
 ### Methods
 #### ZenGetters
