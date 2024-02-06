@@ -11,4 +11,5 @@
 ##### [IDDDBaseMap](https://github.com/yeelp/Distinct-Damage-Descriptions/wiki/IDDDBaseMap)
 ##### [IDDDDamageType](https://github.com/yeelp/Distinct-Damage-Descriptions/wiki/IDDDDamageType)
 ##### [IDistribution](https://github.com/yeelp/Distinct-Damage-Descriptions/wiki/IDistribution)
+#### [Events](https://github.com/yeelp/Distinct-Damage-Descriptions/wiki/CraftTweaker-Events)
 ***
