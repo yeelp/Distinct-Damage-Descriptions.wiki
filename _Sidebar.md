@@ -16,4 +16,5 @@
 ##### - [IDDDClassificationEvent](https://github.com/yeelp/Distinct-Damage-Descriptions/wiki/IDDDClassificationEvent)
 ##### - [IDDDEvent](https://github.com/yeelp/Distinct-Damage-Descriptions/wiki/IDDDEvent)
 ##### - [IDetermineDamageEvent](https://github.com/yeelp/Distinct-Damage-Descriptions/wiki/IDetermineDamageEvent)
+##### - [IGatherDefensesEvent](https://github.com/yeelp/Distinct-Damage-Descriptions/wiki/IGatherDefensesEvent)
 ***
