@@ -13,5 +13,6 @@
 ##### - [IDistribution](https://github.com/yeelp/Distinct-Damage-Descriptions/wiki/IDistribution)
 #### [Events](https://github.com/yeelp/Distinct-Damage-Descriptions/wiki/CraftTweaker-Events)
 ##### - [IDDDCalculationEvent](https://github.com/yeelp/Distinct-Damage-Descriptions/wiki/IDDDCalculationEvent)
+##### - [IDDDClassificationEvent](https://github.com/yeelp/Distinct-Damage-Descriptions/wiki/IDDDClassificationEvent)
 ##### - [IDDDEvent](https://github.com/yeelp/Distinct-Damage-Descriptions/wiki/IDDDEvent)
 ***
