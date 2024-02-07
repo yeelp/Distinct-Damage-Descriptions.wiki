@@ -3,7 +3,7 @@ This event is extended by all classification based events. These are typically f
 ### Importing the class
 It might be required to import the class to avoid errors.
 ```zenscript
-import mods.ddd.events.IDDDClassificationEvent;
+import mods.ddd.events.DDDClassificationEvent;
 ```
 
 ### Extending IDDDEvent
