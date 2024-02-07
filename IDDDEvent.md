@@ -3,7 +3,7 @@ This event is extended by *almost* all of DDD's events.
 ### Importing the class
 It might be required to import the class to avoid errors.
 ```zenscript
-import mods.ddd.events.IDDDEvent;
+import mods.ddd.events.DDDEvent;
 ```
 
 ### Extending IEntityEvent
