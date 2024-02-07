@@ -26,7 +26,7 @@ boolean hasResistance([IDDDDamageType](https://github.com/yeelp/Distinct-Damage-
 - Checks if this mob has a resistance to this type.
    - A resistance value above zero indicates a resistance.
 
-boolean hasWeakness([DDDDamageType](https://github.com/yeelp/Distinct-Damage-Descriptions/wiki/IDDDDamageType));
+boolean hasWeakness([IDDDDamageType](https://github.com/yeelp/Distinct-Damage-Descriptions/wiki/IDDDDamageType));
 - Checks if this mob has a weakness to this type.
    - A resistance value below zero indicates a weakness.
 
