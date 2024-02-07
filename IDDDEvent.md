@@ -1,4 +1,4 @@
-This event is extended by all of DDD's events.
+This event is extended by *almost* all of DDD's events.
 
 ### Importing the class
 It might be required to import the class to avoid errors.
