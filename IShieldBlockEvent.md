@@ -23,6 +23,6 @@ float getEffectiveness([IDDDDamageType](https://github.com/yeelp/Distinct-Damage
 - Gets the effectiveness rating for this shield's Shield Distribution.
    - Is zero if the shield is not effective at all against that type.
 
-void setEffectiveness([IDDDDamageType](https://github.com/yeelp/Distinct-Damage-Descriptions/wiki/IDDDDamageType), float;
+void setEffectiveness([IDDDDamageType](https://github.com/yeelp/Distinct-Damage-Descriptions/wiki/IDDDDamageType), float);
 - Sets the effectiveness rating for this shield's Shield Distribution.
    - This is for this damage calculation only.
