@@ -17,4 +17,5 @@
 ##### - [IDDDEvent](https://github.com/yeelp/Distinct-Damage-Descriptions/wiki/IDDDEvent)
 ##### - [IDetermineDamageEvent](https://github.com/yeelp/Distinct-Damage-Descriptions/wiki/IDetermineDamageEvent)
 ##### - [IGatherDefensesEvent](https://github.com/yeelp/Distinct-Damage-Descriptions/wiki/IGatherDefensesEvent)
+##### - [IShieldBlockEvent](https://github.com/yeelp/Distinct-Damage-Descriptions/wiki/IShieldBlockEvent)
 ***
