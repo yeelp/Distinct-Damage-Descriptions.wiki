@@ -18,4 +18,5 @@
 ##### - [IDetermineDamageEvent](https://github.com/yeelp/Distinct-Damage-Descriptions/wiki/IDetermineDamageEvent)
 ##### - [IGatherDefensesEvent](https://github.com/yeelp/Distinct-Damage-Descriptions/wiki/IGatherDefensesEvent)
 ##### - [IShieldBlockEvent](https://github.com/yeelp/Distinct-Damage-Descriptions/wiki/IShieldBlockEvent)
+##### - [IUpdateAdaptiveResistances](https://github.com/yeelp/Distinct-Damage-Descriptions/wiki/IUpdateAdaptiveResistancesEvent)
 ***
