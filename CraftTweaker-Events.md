@@ -40,4 +40,4 @@ You can consult the following table below, which outlines the events available. 
 |onGatherDefenses     |[`mods.ddd.events.GatherDefensesEvent`](https://github.com/yeelp/Distinct-Damage-Descriptions/wiki/IGatherDefensesEvent) |
 |onShieldBlock        |[`mods.ddd.events.ShieldBlockEvent`](https://github.com/yeelp/Distinct-Damage-Descriptions/wiki/IShieldBlockEvent) |
 |onUpdateAdaptiveResistances | [`mods.ddd.events.UpdateAdaptiveResistancesEvent`](https://github.com/yeelp/Distinct-Damage-Descriptions/wiki/IUpdateAdaptiveResistancesEvent)
-|onAssignMobResistances | [`mods.ddd.events.AssignMobResistancesEvent`](https://github.com/yeelp/Distinct-Damage-Descriptions/wiki/IAssignMobResistancesEvent) |
+|onAssignMobResistances | [`mods.ddd.events.AssignMobResistancesEvent`](https://github.com/yeelp/Distinct-Damage-Descriptions/wiki/IDDDAssignMobResistancesEvent) |
