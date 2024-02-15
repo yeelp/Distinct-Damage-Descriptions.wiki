@@ -25,4 +25,5 @@
 ##### - [IUpdateAdaptiveResistances](https://github.com/yeelp/Distinct-Damage-Descriptions/wiki/IUpdateAdaptiveResistances)
 ***
 ### Enchantments
+##### - [Sly Strike](https://github.com/yeelp/Distinct-Damage-Descriptions/wiki/Sly-Strike)
 ***
