@@ -16,7 +16,7 @@ The most common way to get a damage type is to use DDD's damage type bracket han
 <dddtype:force>; //The built in Force damage type
 ```
 
-### What Can You Do With It?
+### What can you do with it?
 DDD damage types have no ZenSetters, only ZenGetters, which can let you learn a bit more information about the type. Typically, this will be used when iterating over a list of unknown types.
 
 ### Methods
