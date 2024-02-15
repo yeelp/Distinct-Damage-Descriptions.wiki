@@ -58,4 +58,4 @@ void setImmunity([IDDDDamageType](https://github.com/yeelp/Distinct-Damage-Descr
 - This change is *permanent* until this ZenMethod is called on this mob again.
 
 boolean isDefault()
-- Checks if this instance of Resistances are the default resistances. Default resistances are given to mobs with no explicit resistances set in the config. Trying to make changes to the default resistance will throw a `UnsupportedOperationException` and Minecraft will crash!
+- Checks if this instance of Resistances are the default resistances. Default resistances are given to mobs with no explicit resistances set in the config. Trying to make changes to the default resistances will throw a `UnsupportedOperationException` and Minecraft will crash!
