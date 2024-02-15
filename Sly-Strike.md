@@ -1,0 +1,3 @@
+**Sly Strike** is an enchantment introduced in DDD. It is a treasure enchantment applicable to weapons. When applied, Sly Strike causes the weapon to bypass all immunities on the mob it hits. Check [here](https://github.com/yeelp/Distinct-Damage-Descriptions/wiki/Damage-Calculations#damage-stage) for the damage calculation walkthrough to see where in the calculations Sly Strike is applied.
+
+Sly Strike and [Brute Force](https://github.com/yeelp/Distinct-Damage-Descriptions/wiki/Brute-Force) are mutually exclusive. If applied together, they both function normally.
