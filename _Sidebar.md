@@ -5,6 +5,7 @@
 
 ### [CraftTweaker](https://github.com/yeelp/Distinct-Damage-Descriptions/wiki/CraftTweaker)
 #### [Capabilities](https://github.com/yeelp/Distinct-Damage-Descriptions/wiki/CraftTweaker-Capabilities)
+##### - [CreatureType](https://github.com/yeelp/Distinct-Damage-Descriptions/wiki/CreatureType)
 ##### - [Resistances](https://github.com/yeelp/Distinct-Damage-Descriptions/wiki/Resistances)
 #### Types
 ##### - [CreatureTypeDefinition](https://github.com/yeelp/Distinct-Damage-Descriptions/wiki/CreatureTypeDefinition)
