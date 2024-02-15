@@ -29,7 +29,7 @@ CreatureTypeDefinition setPotionImmunity([IPotion](https://docs.blamejared.com/1
 - Returns itself for chaining.
 
 CreatureTypeDefinition addEntityToType([IEntityDefinition](https://docs.blamejared.com/1.12/en/Vanilla/Entities/IEntityDefinition));
-- Adds the entity to this creature type. All entities described by the `IEntityDefinition` will spawn with this creature type. Existing entities will not be granted this creature type.
+- Adds the entity to this creature type. All entities described by the `IEntityDefinition` will spawn with this creature type. Existing entities will not be granted this creature type. An entity can have multiple creature types at once.
 - Returns itself for chaining.
 
 ##### Chaining?
