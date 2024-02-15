@@ -24,3 +24,5 @@
 ##### - [IShieldBlockEvent](https://github.com/yeelp/Distinct-Damage-Descriptions/wiki/IShieldBlockEvent)
 ##### - [IUpdateAdaptiveResistances](https://github.com/yeelp/Distinct-Damage-Descriptions/wiki/IUpdateAdaptiveResistances)
 ***
+### Enchantments
+***
