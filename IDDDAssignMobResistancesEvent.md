@@ -3,6 +3,8 @@ This event is fired when a mob is spawned in the world. It is only ever fired on
 ### A note on default resistances
 Note that if you alter the [config](https://github.com/yeelp/Distinct-Damage-Descriptions/wiki/Config) to set `OnlyUseDefinedEntityDistributions` to `true`, you should make sure the [Resistances](https://github.com/yeelp/Distinct-Damage-Descriptions/wiki/Resistances#zenmethods) can be modified by checking if `event_var.resistances.isDefault()` returns `false`, where `event_var` is the variable that represents this event. If it does return `false`, you're good to go. Otherwise, making changes to the resistances will cause Minecraft to crash. This is intended behavior, as default resistances can't be changed! If you want default resistances for whatever reason, make sure you set starting resistance values to the mob ID's you intend to change resistances for!
 
+Note that this situation never occurs for players, as players are always assigned a blank set of resistances, never the default ones.
+
 ### Importing the class
 You may need to import the class to avoid any errors.
 ```zenscript
