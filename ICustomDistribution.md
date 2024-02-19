@@ -8,7 +8,7 @@ It might be required for you to import the package if you encounter any issues (
 import mods.ddd.ICustomDistribution;
 ```
 ### Extending
-ICustomDistribution extends [IDamageDistribution](https://github.com/yeelp/Distinct-Damage-Descriptions/wiki/IDamageDistribution). This means all functionality available to IDamageDistributions are available to ICustomDistributions
+ICustomDistribution extends [IDamageDistribution](https://github.com/yeelp/Distinct-Damage-Descriptions/wiki/IDamageDistribution). This means all functionality available to IDamageDistributions are available to ICustomDistributions.
 
 ### Methods
 #### ZenGetters
