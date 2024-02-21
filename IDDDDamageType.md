@@ -31,5 +31,6 @@ DDD damage types have no ZenSetters, only ZenGetters, which can let you learn a 
 
 #### Static ZenMethods
 Static ZenMethods have to be called on the ZenClass
-- List&lt;IDDDDamageType&gt; getAllTypes();
-   - Gets a list of all of DDD's damage types.
+
+List&lt;IDDDDamageType&gt; getAllTypes();
+- Gets a list of all of DDD's damage types.
