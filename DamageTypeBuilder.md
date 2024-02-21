@@ -38,4 +38,4 @@ These are the properties you can get and set for the damage type in the DamageTy
 
 ### ZenMethods
 - void setPhysical();
-   - Sets this damage type's damage category to physical. See [Setting the damage type's... uh, 'type'](https://github.com/yeelp/Distinct-Damage-Descriptions/wiki/DamageTypeBuilder).
+   - Sets this damage type's damage category to physical. See [Setting the damage type's... uh, 'type'](https://github.com/yeelp/Distinct-Damage-Descriptions/wiki/DamageTypeBuilder#setting-the-damage-types-uh-type).
