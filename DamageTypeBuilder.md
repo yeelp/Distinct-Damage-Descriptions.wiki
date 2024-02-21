@@ -51,3 +51,17 @@ These are the properties you can get and set for the damage type in the DamageTy
 Static ZenMethods have to be called on the ZenClass
 - DamageTypeBuilder create(string);
    - Creates a new DamageTypeBuilder where the name ZenProperty will be set to the specified string.
+
+### Example
+```zenscript
+#loader contenttweaker
+#modloaded distinctdamagedescriptions
+
+val example = mods.ddd.DamageTypeBuilder.create("example"); //After registration, this will be accessible with <dddtype:example>
+example.displayName = "Example";
+example.deathMessageNoAttacker = "The world made an example out of #defender"; //E.g. "The world made an example out of Yeelp"
+example.deathMessageHasAttacker = "#attacker made an example out of #defender"; //E.g. "Spider made and example out of Yeelp"
+example.color = 0x00aa00;
+example.setSpecial(); //default is special anyway so this isn't really needed if you want it to be special.
+example.register();
+```
