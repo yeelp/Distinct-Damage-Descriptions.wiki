@@ -38,19 +38,20 @@ These are the properties you can get and set for the damage type in the DamageTy
 |color|int|this is the color that the damage type's name will appear as. This should be a valid hex color. (Anywhere from 0x000000 to 0xFFFFFF). It defaults to 0xFFFFFF which is white.|
 
 ### ZenMethods
-- void setPhysical();
-   - Sets this damage type's damage category to physical. See [Setting the damage type's... uh, 'type'](https://github.com/yeelp/Distinct-Damage-Descriptions/wiki/DamageTypeBuilder#setting-the-damage-types-uh-type).
+void setPhysical();
+- Sets this damage type's damage category to physical. See [Setting the damage type's... uh, 'type'](https://github.com/yeelp/Distinct-Damage-Descriptions/wiki/DamageTypeBuilder#setting-the-damage-types-uh-type).
 
-- void setSpecial();
-   - Sets this damage type's damage category to special. See [Setting the damage type's... uh, 'type'](https://github.com/yeelp/Distinct-Damage-Descriptions/wiki/DamageTypeBuilder#setting-the-damage-types-uh-type).
+void setSpecial();
+- Sets this damage type's damage category to special. See [Setting the damage type's... uh, 'type'](https://github.com/yeelp/Distinct-Damage-Descriptions/wiki/DamageTypeBuilder#setting-the-damage-types-uh-type).
 
-- void register();
-   - Queues this damage type to be registered. This DamageTypeBuilder can not be used to register multiple damage types so after this is called, this ZenMethod will do nothing if called again. Your script will throw an exception if the name ZenProperty is either null or already used and a warning will be thrown if the display name isn't set.
+void register();
+- Queues this damage type to be registered. This DamageTypeBuilder can not be used to register multiple damage types so after this is called, this ZenMethod will do nothing if called again. Your script will throw an exception if the name ZenProperty is either null or already used and a warning will be thrown if the display name isn't set.
 
 #### Static ZenMethods
-Static ZenMethods have to be called on the ZenClass
-- DamageTypeBuilder create(string);
-   - Creates a new DamageTypeBuilder where the name ZenProperty will be set to the specified string.
+Static ZenMethods have to be called on the ZenClass.
+
+DamageTypeBuilder create(string);
+- Creates a new DamageTypeBuilder where the name ZenProperty will be set to the specified string.
 
 ### Example
 ```zenscript
