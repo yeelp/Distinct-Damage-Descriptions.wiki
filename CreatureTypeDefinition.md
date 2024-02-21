@@ -32,6 +32,16 @@ CreatureTypeDefinition addEntityToType([IEntityDefinition](https://docs.blamejar
 - Adds the entity to this creature type. All entities described by the `IEntityDefinition` will spawn with this creature type. Existing entities will not be granted this creature type. An entity can have multiple creature types at once.
 - Returns itself for chaining.
 
+CreatureTypeDefinition removeEntityFromType([IEntityDefinition](https://docs.blamejared.com/1.12/en/Vanilla/Entities/IEntityDefinition));
+- Removes the entity from this creature type. All entities in game that currently have this type will keep it, but new entities described by the `IEntityDefinition` will new longer have this creature type on spawning.
+- Returns itself for chaining.
+
+##### Static ZenMethods
+Static ZenMethods have to be called on the class.
+
+List&lt;CreatureTypeDefinition&gt; getAllTypes();
+- Gets all of DDD's creature types.
+
 ##### Chaining?
 Chaining is the process of being able to "chain" multiple method calls together. This is only really possible when a method on an object returns itself, so that you can do more things with it in the same line
 ```zenscript
