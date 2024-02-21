@@ -43,5 +43,10 @@ These are the properties you can get and set for the damage type in the DamageTy
 - void setSpecial();
    - Sets this damage type's damage category to special. See [Setting the damage type's... uh, 'type'](https://github.com/yeelp/Distinct-Damage-Descriptions/wiki/DamageTypeBuilder#setting-the-damage-types-uh-type).
 
-- register();
+- void register();
    - Queues this damage type to be registered. This DamageTypeBuilder can not be used to register multiple damage types so after this is called, this ZenMethod will do nothing if called again. Your script will throw an exception if the name ZenProperty is either null or already used and a warning will be thrown if the display name isn't set.
+
+#### Static ZenMethods
+Static ZenMethods have to be called on the ZenClass
+- DamageTypeBuilder create(string);
+   - Creates a new DamageTypeBuilder where the name ZenProperty will be set to the specified string.
