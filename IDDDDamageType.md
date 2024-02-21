@@ -28,3 +28,8 @@ DDD damage types have no ZenSetters, only ZenGetters, which can let you learn a 
 |name       |string       |This is the display name|
 |type       |string       |This is the type category. This returns either "PHYSICAL" if the type is physical or "SPECIAL" if not. Out of the built in damage types, the built in Slashing, Piercing and Bludgeoning damage types will return "PHYSICAL". The rest of the built in types return "SPECIAL"|
 |distribution|[IDamageDistribution](https://github.com/yeelp/Distinct-Damage-Descriptions/wiki/IDamageDistribution)|This returns a damage distribution that distributes all damage to just this type|
+
+#### Static ZenMethods
+Static ZenMethods have to be called on the ZenClass
+- List<IDDDDamageType> getAllTypes();
+   - Gets a list of all of DDD's damage types.
