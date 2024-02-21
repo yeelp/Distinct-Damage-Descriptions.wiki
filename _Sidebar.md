@@ -24,6 +24,7 @@
 ##### - [IShieldBlockEvent](https://github.com/yeelp/Distinct-Damage-Descriptions/wiki/IShieldBlockEvent)
 ##### - [IUpdateAdaptiveResistances](https://github.com/yeelp/Distinct-Damage-Descriptions/wiki/IUpdateAdaptiveResistances)
 #### [ContentTweaker](https://github.com/yeelp/Distinct-Damage-Descriptions/wiki/ContentTweaker)
+##### - [DamageTypeBuilder](https://github.com/yeelp/Distinct-Damage-Descriptions/wiki/DamageTypeBuilder)
 ***
 ### Enchantments
 ##### - [Brute Force](https://github.com/yeelp/Distinct-Damage-Descriptions/wiki/Brute-Force)
