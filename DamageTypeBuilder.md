@@ -13,7 +13,7 @@ val exampleDamageType = mods.ddd.DamageTypeBuilder.create("example");
 ```
 After registering this type (see below), you can access this damage type in regular CraftTweaker scripts with `<dddtype:example>`. You can also use this damage type in the config as `ddd_example`.
 ### Registering a Damage Type
-After you've set the properties you want (See the section on ZenProperties), you should register the damage type with the `register()` ZenMethod.
+After you've set the properties you want (See the section on [ZenProperties](https://github.com/yeelp/Distinct-Damage-Descriptions/wiki/DamageTypeBuilder#ZenProperties).), you should register the damage type with the `register()` ZenMethod.
 ```zenscript
 exampleDamageType.register();
 ```
@@ -26,6 +26,7 @@ exampleDamageType.setPhysical(); //Sets the type category to Physical
 exampleDamageType.setSpecial(); //Sets the type category to Special (which is the default)
 ```
 
+###
 ### ZenProperties
 These are the properties you can get and set for the damage type in the DamageTypeBuilder.
 |ZenProperty Name|Type|Notes|
