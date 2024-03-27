@@ -25,6 +25,8 @@
 ##### - [IUpdateAdaptiveResistances](https://github.com/yeelp/Distinct-Damage-Descriptions/wiki/IUpdateAdaptiveResistances)
 #### [ContentTweaker](https://github.com/yeelp/Distinct-Damage-Descriptions/wiki/ContentTweaker)
 ##### - [DamageTypeBuilder](https://github.com/yeelp/Distinct-Damage-Descriptions/wiki/DamageTypeBuilder)
+##### - [DistributionBuilder](https://github.com/yeelp/Distinct-Damage-Descriptions/wiki/DistributionBuilder)
+  - ##### [IsContextApplicable](https://github.com/yeelp/Distinct-Damage-Descriptions/wiki/IsContextApplicable)
 ***
 ### Enchantments
 ##### - [Brute Force](https://github.com/yeelp/Distinct-Damage-Descriptions/wiki/Brute-Force)
