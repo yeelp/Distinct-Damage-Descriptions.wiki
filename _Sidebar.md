@@ -1,6 +1,6 @@
-# ![](https://raw.githubusercontent.com/yeelp/Distinct-Damage-Descriptions/master/src/main/resources/assets/distinctdamagedescriptions/textures/particle/resist_shield.png) [Home](https://github.com/yeelp/Distinct-Damage-Descriptions/wiki)
-# ![](https://raw.githubusercontent.com/yeelp/Distinct-Damage-Descriptions/master/src/main/resources/assets/distinctdamagedescriptions/textures/particle/immunity_shield.png) [Config](https://github.com/yeelp/Distinct-Damage-Descriptions/wiki/Config)
-# ![](https://raw.githubusercontent.com/yeelp/Distinct-Damage-Descriptions/master/src/main/resources/assets/distinctdamagedescriptions/textures/particle/weakness_shield.png) [Damage Calculation Walkthrough](https://github.com/yeelp/Distinct-Damage-Descriptions/wiki/Damage-Calculations)
+### ![](https://raw.githubusercontent.com/yeelp/Distinct-Damage-Descriptions/master/src/main/resources/assets/distinctdamagedescriptions/textures/particle/resist_shield.png) [Home](https://github.com/yeelp/Distinct-Damage-Descriptions/wiki)
+### ![](https://raw.githubusercontent.com/yeelp/Distinct-Damage-Descriptions/master/src/main/resources/assets/distinctdamagedescriptions/textures/particle/immunity_shield.png) [Config](https://github.com/yeelp/Distinct-Damage-Descriptions/wiki/Config)
+### ![](https://raw.githubusercontent.com/yeelp/Distinct-Damage-Descriptions/master/src/main/resources/assets/distinctdamagedescriptions/textures/particle/weakness_shield.png) [Damage Calculation Walkthrough](https://github.com/yeelp/Distinct-Damage-Descriptions/wiki/Damage-Calculations)
 ***
 ## Mod Integration
 ### [Lycanite's Mobs](https://github.com/yeelp/Distinct-Damage-Descriptions/wiki/Lycanite's-Mobs)
