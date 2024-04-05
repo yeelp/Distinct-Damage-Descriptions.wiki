@@ -1,6 +1,10 @@
+## Main
 ### ![](https://raw.githubusercontent.com/yeelp/Distinct-Damage-Descriptions/master/src/main/resources/assets/distinctdamagedescriptions/textures/particle/resist_shield.png) [Home](https://github.com/yeelp/Distinct-Damage-Descriptions/wiki)
 ### ![](https://raw.githubusercontent.com/yeelp/Distinct-Damage-Descriptions/master/src/main/resources/assets/distinctdamagedescriptions/textures/particle/immunity_shield.png) [Config](https://github.com/yeelp/Distinct-Damage-Descriptions/wiki/Config)
 ### ![](https://raw.githubusercontent.com/yeelp/Distinct-Damage-Descriptions/master/src/main/resources/assets/distinctdamagedescriptions/textures/particle/weakness_shield.png) [Damage Calculation Walkthrough](https://github.com/yeelp/Distinct-Damage-Descriptions/wiki/Damage-Calculations)
+### Enchantments
+##### - [Brute Force](https://github.com/yeelp/Distinct-Damage-Descriptions/wiki/Brute-Force)
+##### - [Sly Strike](https://github.com/yeelp/Distinct-Damage-Descriptions/wiki/Sly-Strike)
 ***
 ## Mod Integration
 ### [Lycanite's Mobs](https://github.com/yeelp/Distinct-Damage-Descriptions/wiki/Lycanite's-Mobs)
@@ -28,8 +32,3 @@
 ##### - [DamageTypeBuilder](https://github.com/yeelp/Distinct-Damage-Descriptions/wiki/DamageTypeBuilder)
 ##### - [DistributionBuilder](https://github.com/yeelp/Distinct-Damage-Descriptions/wiki/DistributionBuilder)
   - ##### [IsContextApplicable](https://github.com/yeelp/Distinct-Damage-Descriptions/wiki/IsContextApplicable)
-***
-### Enchantments
-##### - [Brute Force](https://github.com/yeelp/Distinct-Damage-Descriptions/wiki/Brute-Force)
-##### - [Sly Strike](https://github.com/yeelp/Distinct-Damage-Descriptions/wiki/Sly-Strike)
-***
