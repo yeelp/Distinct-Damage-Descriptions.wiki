@@ -39,5 +39,5 @@ You can consult the following table below, which outlines the events available. 
 |onDetermineDamage    |[`mods.ddd.events.DetermineDamageEvent`](https://github.com/yeelp/Distinct-Damage-Descriptions/wiki/IDetermineDamageEvent) |
 |onGatherDefenses     |[`mods.ddd.events.GatherDefensesEvent`](https://github.com/yeelp/Distinct-Damage-Descriptions/wiki/IGatherDefensesEvent) |
 |onShieldBlock        |[`mods.ddd.events.ShieldBlockEvent`](https://github.com/yeelp/Distinct-Damage-Descriptions/wiki/IShieldBlockEvent) |
-|onUpdateAdaptiveResistances | [`mods.ddd.events.UpdateAdaptiveResistancesEvent`](https://github.com/yeelp/Distinct-Damage-Descriptions/wiki/IUpdateAdaptiveResistancesEvent)
+|onUpdateAdaptiveResistances | [`mods.ddd.events.UpdateAdaptiveResistanceEvent`](https://github.com/yeelp/Distinct-Damage-Descriptions/wiki/IUpdateAdaptiveResistanceEvent)
 |onAssignMobResistances | [`mods.ddd.events.AssignMobResistancesEvent`](https://github.com/yeelp/Distinct-Damage-Descriptions/wiki/IDDDAssignMobResistancesEvent) |
