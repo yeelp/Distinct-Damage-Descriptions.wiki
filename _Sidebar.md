@@ -27,7 +27,7 @@
 ##### - [IDetermineDamageEvent](https://github.com/yeelp/Distinct-Damage-Descriptions/wiki/IDetermineDamageEvent)
 ##### - [IGatherDefensesEvent](https://github.com/yeelp/Distinct-Damage-Descriptions/wiki/IGatherDefensesEvent)
 ##### - [IShieldBlockEvent](https://github.com/yeelp/Distinct-Damage-Descriptions/wiki/IShieldBlockEvent)
-##### - [IUpdateAdaptiveResistances](https://github.com/yeelp/Distinct-Damage-Descriptions/wiki/IUpdateAdaptiveResistances)
+##### - [IUpdateAdaptiveResistanceEvent](https://github.com/yeelp/Distinct-Damage-Descriptions/wiki/IUpdateAdaptiveResistanceEvent)
 #### [ContentTweaker](https://github.com/yeelp/Distinct-Damage-Descriptions/wiki/ContentTweaker)
 ##### - [DamageTypeBuilder](https://github.com/yeelp/Distinct-Damage-Descriptions/wiki/DamageTypeBuilder)
 ##### - [DistributionBuilder](https://github.com/yeelp/Distinct-Damage-Descriptions/wiki/DistributionBuilder)
