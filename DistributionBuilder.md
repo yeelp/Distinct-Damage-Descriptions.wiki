@@ -9,7 +9,7 @@ import mods.ddd.distributions.DistributionBuilder;
 First off, you need to create an instance of the DistributionBuilder. You can do this with the `create(string)` static ZenMethod.
 
 ```zenscript
-val exampleDistribution = mods.ddd.DistributionBuilder.create("example");
+val exampleDistribution = mods.ddd.distributions.DistributionBuilder.create("example");
 ```
 Much like with the [DamageTypeBuilder](https://github.com/yeelp/Distinct-Damage-Descriptions/wiki/DamageTypeBuilder), The string you give to the `create` ZenMethod must be unique! No other distribution can have that name. However, you can define a distribution and a damage type with the same name; distributions must only have names unique amongst each other.
 
