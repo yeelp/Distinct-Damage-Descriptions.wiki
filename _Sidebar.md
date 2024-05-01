@@ -8,6 +8,7 @@
 ***
 ## Mod Integration
 ### [Lycanite's Mobs](https://github.com/yeelp/Distinct-Damage-Descriptions/wiki/Lycanite's-Mobs)
+### [Tinker's Construct](https://github.com/yeelp/Distinct-Damage-Descriptions/wiki/Tinker's-Construct)
 ### [CraftTweaker](https://github.com/yeelp/Distinct-Damage-Descriptions/wiki/CraftTweaker)
 #### [Capabilities](https://github.com/yeelp/Distinct-Damage-Descriptions/wiki/CraftTweaker-Capabilities)
 ##### - [CreatureType](https://github.com/yeelp/Distinct-Damage-Descriptions/wiki/CreatureType)
