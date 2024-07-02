@@ -81,3 +81,103 @@ dist.isContextApplicable = function(thisDist, src, target) {
 };
 dist.build();
 ```
+
+You could extends this script with additional checks for Strays and Wither Skeletons for extra functionality!
+
+## Mobs Immune to Diamond Weapons
+For our next example, lets make certain mobs immune to diamond weapons. For this, we'll be [creating creature types](https://github.com/yeelp/Distinct-Damage-Descriptions/wiki/CreatureTypeDefinition) to lump the mobs we want immune together and then we'll use a [GAtherDefensesEvent](https://github.com/yeelp/Distinct-Damage-Descriptions/wiki/IGatherDefensesEvent) to make give these mobs temporary immunity when hit with diamond weapons.
+
+For an added challenge, let's also make baby zombies immune to diamond weapons, but *not* adult zombies (Spoiler: we'll use a separate creature type for this!).
+
+Let's define the diamond weapons using an [`IIngredient`](https://docs.blamejared.com/1.12/en/Vanilla/Variable_Types/IIngredient).
+
+```zenscript
+val diamondWeapons = <minecraft:diamond_sword> | <minecraft:diamond_axe> | <minecraft:diamond_pickaxe> | <minecraft:diamond_shovel> | <minecraft:diamond_hoe>;
+```
+
+Next, lets define an array of the mobs we want immune. This is useful because we can edit the script to add and remove mobs really easily!
+**NOTE: Since we're casting an array type here (which we need to do when we create an array) we MUST import the type we are casting to! (in this case `crafttweaker.entity.IEntityDefinition`)**
+
+```zenscript
+val diamondImmuneEntities = [<entity:minecraft:creeper>, <entity:minecraft:sheep>, <entity:minecraft:chicken>, <entity:minecraft:stray>] as IEntityDefinition[];
+```
+
+For the baby zombie, we'll create a separate array for mobs that should only be immune when babies. This example will only have one entry in this array, making the array superfluous, but it's better here because we can extend the functionality by adding more mobs to the list really easily.
+
+```zenscript
+val diamondImmuneChildOnly = [<entity:minecraft:zombie>] as IEntityDefinition[];
+```
+
+Next, we'll create the creature types we need. Remember, if you reference a creature type that doesn't exist, DDD will make a new one for you, so we'll use that to our advantage by pretending the creature types we want already exist. We'll use a loop to add each entity to the creature type.
+
+```zenscript
+for def in diamondImmuneEntities {
+    <dddcreaturetype:diamondimmune>.addEntityToType(def);
+}
+for def in diamondImmuneChildOnly {
+    <dddcreatureType:diamondimmune>.addEntityToType(def);
+    <dddcreatureType:diamondimmunechild>.addEntityToType(def);
+}
+```
+
+Zombies get added to both the diamond immune type and a second type, which we'll use as an indicator later to signify we need to check if they are a baby.
+
+Next up, our event handle. We'll need to check if the attacker is attacking with a diamond weapon and if the defender is diamond immune. If so, we'll grant the defender immunity to all of DDD's damage types.
+
+We need a check to make sure the attacker is an `IEntityLivingBase`. The `attacker` ZenGetter from [`IDDDEvent`](https://github.com/yeelp/Distinct-Damage-Descriptions/wiki/IDDDEvent) returns an `IEntity`, so we need a check and a cast to `IEntityLivingBase`. We'll also save the defender in a variable as well so we don't have to type `event.defender` all the time.
+```zenscript
+if(event.attacker instanceof IEntityLivingBase) {
+    val attacker as IEntityLivingBase = event.attacker;
+    val defender = event.defender;
+    ...
+}
+```
+
+To check if the attacker is attacking with a diamond weapon, we can use our `IIngredient` from earlier. We need to be careful though! If our attacker isn't holding anything, we'll get a `NullPointerException` when we try to make the match! We can add an additional check at the beginning to check if the main hand item is `null`, and then check against our `IIngredient`. We'll also add the check for the diamond immune creature type here as well. We can combine all three conditions using logical AND (`&&`).
+
+```zenscript
+if(!isNull(attacker.mainHandHeldItem) && diamondWeapons.matches(attacker.mainHandHeldItem) && defender.creatureType has <dddcreaturetype:diamondimmune>) {
+    ...
+}
+```
+
+This works because of a little trick called "short circuiting". First, ZenScript will do the `!isNull(attacker.mainHandHeldItem)` check. If that evaluates to true, then the attacker is holding an item. If it evaluates to false, then the entire if condition will evaluate to false because `false && <anything> == false`. We say that `false` is a "zero of conjunction" (the operator for logical AND is called conjunction). "AND-ing" with `false` is exactly like multiplying by zero. ZenScript knows that anything "AND-ed" with `false` is `false`, so it actually skips evaluating the rest of the condition! This is good, because if it continued, it'd run into a `NullPointerException` when matching an empty item against our `IIngredient`!
+
+Next, we'll have our additional check for the baby zombie. What we want is "If the defender is a diamond immune child, then only proceed if they actually are a child." We can use the condition `!(defender.creatureType has <dddcreaturetype:diamondimmunechild>) || defender.isChild` to accomplish that. You can verify for yourself this works (`||` is logical OR, also called disjunction). If the mob is a diamond immune child, then the left side of the disjunction is false and so the whole condition only evaluates to true if the right side is true. The right side checks if the mob is a child. If the mob isn't a diamond immune child, the left side of the disjunction evaluates to true and the condition "short circuits" once again since anything "OR-ed" with `true` is `true`. Now we can iterate over all the registered DDD types and grant the mob immunity to those types.
+
+Our final script looks like this:
+```zenscript
+#modloaded distinctdamagedescriptions
+import mods.ddd.events.DDDEvents;
+import crafttweaker.entity.IEntityDefinition;
+import crafttweaker.entity.IEntityLivingBase;
+import crafttweaker.item.IItemStack;
+
+val diamondWeapons = <minecraft:diamond_sword> | <minecraft:diamond_axe> | <minecraft:diamond_pickaxe> | <minecraft:diamond_shovel> | <minecraft:diamond_hoe>; 
+val diamondImmuneEntities = [<entity:minecraft:creeper>, <entity:minecraft:sheep>, <entity:minecraft:chicken>, <entity:minecraft:stray>] as IEntityDefinition[];
+val diamondImmuneChildOnly = [<entity:minecraft:zombie>] as IEntityDefinition[];
+
+for def in diamondImmuneEntities {
+    <dddcreaturetype:diamondimmune>.addEntityToType(def);
+}
+for def in diamondImmuneChildOnly {
+    <dddcreatureType:diamondimmune>.addEntityToType(def);
+    <dddcreatureType:diamondimmunechild>.addEntityToType(def);
+}
+
+mods.ddd.events.DDDEvents.onGatherDefenses(function(event as mods.ddd.events.GatherDefensesEvent) {
+    if(event.attacker instanceof IEntityLivingBase) {
+        val attacker as IEntityLivingBase = event.attacker;
+        val defender = event.defender;
+        if(!isNull(attacker.mainHandHeldItem) && diamondWeapons.matches(attacker.mainHandHeldItem) && defender.creatureType has <dddcreaturetype:diamondimmune>) {
+            if(!(defender.creatureType has <dddcreaturetype:diamondimmunechild>) || defender.isChild) {
+                for type in mods.ddd.damagetypes.IDDDDamageType.getAllTypes() {
+                    event.grantImmunity(type);
+                }
+            }
+        }
+    }
+});
+```
+
+Also note that since this is immunity provided with DDD, the [Sly Strike](https://github.com/yeelp/Distinct-Damage-Descriptions/wiki/Sly-Strike) enchantment works as you'd expect. Putting Sly Strike on a diamond weapon will allow that diamond weapon to damage diamond immune mobs!
