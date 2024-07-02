@@ -33,3 +33,4 @@
 ##### - [DamageTypeBuilder](https://github.com/yeelp/Distinct-Damage-Descriptions/wiki/DamageTypeBuilder)
 ##### - [DistributionBuilder](https://github.com/yeelp/Distinct-Damage-Descriptions/wiki/DistributionBuilder)
   - ##### [IsContextApplicable](https://github.com/yeelp/Distinct-Damage-Descriptions/wiki/IsContextApplicable)
+#### [ZenScript Examaples](https://github.com/yeelp/Distinct-Damage-Descriptions/wiki/DDD-ZenScript-Examples)
