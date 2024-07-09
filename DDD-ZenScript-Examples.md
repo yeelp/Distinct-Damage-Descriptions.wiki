@@ -85,7 +85,7 @@ dist.build();
 You could extends this script with additional checks for Strays and Wither Skeletons for extra functionality!
 
 ## Mobs Immune to Diamond Weapons
-For our next example, lets make certain mobs immune to diamond weapons. For this, we'll be [creating creature types](https://github.com/yeelp/Distinct-Damage-Descriptions/wiki/CreatureTypeDefinition) to lump the mobs we want immune together and then we'll use a [GAtherDefensesEvent](https://github.com/yeelp/Distinct-Damage-Descriptions/wiki/IGatherDefensesEvent) to make give these mobs temporary immunity when hit with diamond weapons.
+For our next example, lets make certain mobs immune to diamond weapons. For this, we'll be [creating creature types](https://github.com/yeelp/Distinct-Damage-Descriptions/wiki/CreatureTypeDefinition) to lump the mobs we want immune together and then we'll use a [GatherDefensesEvent](https://github.com/yeelp/Distinct-Damage-Descriptions/wiki/IGatherDefensesEvent) to make give these mobs temporary immunity when hit with diamond weapons.
 
 For an added challenge, let's also make baby zombies immune to diamond weapons, but *not* adult zombies (Spoiler: we'll use a separate creature type for this!).
 
@@ -181,3 +181,110 @@ mods.ddd.events.DDDEvents.onGatherDefenses(function(event as mods.ddd.events.Gat
 ```
 
 Also note that since this is immunity provided with DDD, the [Sly Strike](https://github.com/yeelp/Distinct-Damage-Descriptions/wiki/Sly-Strike) enchantment works as you'd expect. Putting Sly Strike on a diamond weapon will allow that diamond weapon to damage diamond immune mobs!
+
+## True Damage
+
+In this example, we'll create a "true" damage type - a damage type that will bypass all mob resistances and armor effectiveness. We'll define the context where this true damage will occur.
+
+Our context will be a charged Creeper explosion. We want 50% of the damage from a charged Creeper to be this "true" damage that will basically be unblockable.
+
+We'll need to create both the damage type and the distribution. Thankfully, we can do both within the same `.zs` file.
+
+First, let's create the damage type using ContentTweaker and DDD's [`DamageTypeBuilder`](https://github.com/yeelp/Distinct-Damage-Descriptions/wiki/DamageTypeBuilder). Since this damage type isn't going to appear on tooltips, we only really need the bare minimum information to create this type. Just for completeness, we'll give it a display name for debugging purposes.
+
+```zenscript
+#loader contenttweaker
+#modloaded distinctdamagedescriptions
+
+val damageType = mods.ddd.DamageTypeBuilder.create("true");
+damageType.displayName = "True";
+damageType.register();
+```
+
+Next, we need to define the distribution for the charged Creeper explosion. Just like the example with the Skeleton Lightning Arrows, we will use the [`DistributionBuilder`](https://github.com/yeelp/Distinct-Damage-Descriptions/wiki/DistributionBuilder).
+
+```zenscript
+val trueDist = mods.ddd.distributions.DistributionBuilder.create("trueexplosion");
+trueDist.setWeight("true", 0.5);
+trueDist.setWeight("bludgeoning", 0.5);
+```
+
+We've defined the distribution weights for 50% bludgeoning and 50% of this "true" damage. Now we need to define the context. Again, much like the Skeleton Lightning Arrows, we'll define the context using a series of guard statements; statements that check for the conditions where the distribution would **not** apply and return false if those checks succeed. To check for a charged Creeper explosion, we can break it down to the following series of checks.
+- The damage source is an explosion.
+- The damage source's true or immediate source was caused by a Creeper.
+- The Creeper was powered.
+
+For the [context function](https://github.com/yeelp/Distinct-Damage-Descriptions/wiki/DistributionBuilder#setting-the-distributions-context), let's use the following parameter names:
+- `thisDist` will represent the [`ICustomDistribution`](https://github.com/yeelp/Distinct-Damage-Descriptions/wiki/ICustomDistribution)
+- `src` will represent the [`IDamageSource`](https://docs.blamejared.com/1.12/en/Vanilla/Damage/IDamageSource)
+- `target` will represent the [`IEntityLivingBase`](https://docs.blamejared.com/1.12/en/Vanilla/Entities/IEntityLivingBase)
+
+Checking for an explosion is easy. The IDamageSource has a ZenGetter for it. So our guard will check if there is no explosion, and return false.
+
+```zenscript
+if(!src.explosion) {
+    return false;
+}
+```
+
+Next, we need to check and make sure that there is an `IEntityLivingBase` as the source before checking if it is a Creeper. If the true source is an `IEntityLivingBase`, we'll cast it to that type, for use later. Since we casted to `IEntityLivingBase`, we need to add an import statement at the top.
+
+```zenscript
+if(!(src.trueSource instanceof IEntityLivingBase)) {
+    return false;
+}
+val mob as IEntityLivingBase = src.trueSource;
+```
+Now we check if the entity is a creeper using the id field of the true source's `IEntityDefinition`.
+
+```zenscript
+if(mob.definition.id != <entity:minecraft:creeper>.id) {
+    return false;
+}
+```
+Now we need a little bit of extra knowledge on how Creeper's store their powered state. Checking the Minecraft Wiki on Creepers, if a Creeper becomes a charged Creeper, there is a flag in the NBT data for that Creeper that gets set. That flag is called the `powered` flag. ***HOWEVER***, naturally spawned Creepers don't have this flag *at all* (this was discovered by looking at the decompiled Minecraft source code, but could be found out via trial and error) in their NBT data. So we need to check to see if that flag exists in the true source's NBT data *before* we check to see if it is true or not. We can return the result of checking if the Creeper is powered or not after we check if the flag exists.
+
+```zenscript
+if(isNull(mob.nbt.powered)) {
+    return false;
+}
+return mob.nbt.powered.asBool();
+```
+
+To be safe, lets import [`IData`](https://docs.blamejared.com/1.12/en/Vanilla/Data/IData) in case we need it when casting the powered flag to `DataBool`. Don't forget the `build()` call at the end!
+
+Our end script looks like this:
+```zenscript
+#loader contenttweaker
+#modloaded distinctdamagedescriptions
+import crafttweaker.entity.IEntityLivingBase;
+import crafttweaker.data.IData;
+
+val damageType = mods.ddd.DamageTypeBuilder.create("true");
+damageType.displayName = "True";
+damageType.register();
+
+val trueDist = mods.ddd.distributions.DistributionBuilder.create("trueexplosion");
+trueDist.setWeight("true", 0.5);
+trueDist.setWeight("bludgeoning", 0.5);
+
+trueDist.isContextApplicable = function(thisDist, src, target) {
+    if(!src.explosion) {
+        return false;
+    }
+    if(!(src.trueSource instanceof IEntityLivingBase)) {
+        return false;
+    }
+    val mob as IEntityLivingBase = src.trueSource;
+    if(mob.definition.id != <entity:minecraft:creeper>.id) {
+        return false;
+    }
+    if(isNull(mob.nbt.powered)) {
+        return false;
+    }
+    return mob.nbt.powered.asBool();
+};
+trueDist.build();
+```
+
+Now some mods may add additional creeper variants. What about them? If the creeper variant can be powered, the same flag is likely to be used so there's no problem there. However, we can create a [CreatureTypeDefinition](https://github.com/yeelp/Distinct-Damage-Descriptions/wiki/CreatureTypeDefinition) that represents all the creepers we have in our pack, and add all those creepers to that type. Then instead of checking the `IEntityDefinition` id, we can instead check the mob for its creature type to see if it has this "creeper" creature type.
