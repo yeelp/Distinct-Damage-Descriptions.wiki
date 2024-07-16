@@ -288,3 +288,96 @@ trueDist.build();
 ```
 
 Now some mods may add additional creeper variants. What about them? If the creeper variant can be powered, the same flag is likely to be used so there's no problem there. However, we can create a [CreatureTypeDefinition](https://github.com/yeelp/Distinct-Damage-Descriptions/wiki/CreatureTypeDefinition) that represents all the creepers we have in our pack, and add all those creepers to that type. Then instead of checking the `IEntityDefinition` id, we can instead check the mob for its creature type to see if it has this "creeper" creature type.
+
+## Enchantment Damage
+In this example, we'll have the Smite enchantment cause a weapon to do more radiant damage. This won't add extra damage; we'll just alter the damage it inflicts on hit.
+
+We'll use DDD's [`DetermineDamageEvent`](https://github.com/yeelp/Distinct-Damage-Descriptions/wiki/IDetermineDamageEvent) to change the damage that gets inflicted if Smite is present. We'll effectively shift the item's damage distribution to be 20% "more" radiant damage per level of Smite.
+
+We begin with an event handle for the `DetermineDamageEvent`.
+```zenscript
+mods.ddd.events.DDDEvents.onDetermineDamage(function(event as mods.ddd.events.DetermineDamageEvent) {
+    ...
+});
+```
+In this event handle, we need to check if the attacker is something that can even hold an item - an [`IEntityLivingBase`](https://docs.blamejared.com/1.12/en/Vanilla/Entities/IEntityLivingBase). We'll cast the event attacker if it is, and grab its weapon and check if it exists and is enchanted.
+
+```zenscript
+if(event.attacker instanceof IEntityLivingBase) {
+    val attacker as IEntityLivingBase = event.attacker;
+    val item = attacker.mainHandHeldItem;
+    if(!isNull(item) && item.isEnchanted) {
+        ...
+    }
+}
+```
+
+Now, we iterate over the enchantments on the item, and look for Smite. We can use the [Enchantment Bracket Handler](https://docs.blamejared.com/1.12/en/Vanilla/Brackets/Bracket_Enchantment) and compare the ids of the respective [`IEnchantmentDefinition`](https://docs.blamejared.com/1.12/en/Vanilla/Enchantments/IEnchantmentDefinition). If we find it, we'll record the level of the enchantment and determine our radiant damage amount, which is 20% per level.
+
+**NOTE**: We use `min` to cap the radiant damage amount at 100%. We don't want to add extra damage here, we just want to change what the damage is.
+
+```zenscript
+for enchant in item.enchantments {
+    if(enchant.definition.id == <enchantment:minecraft:smite>.id) {
+        val amount = min(1, 0.2*enchant.level);
+        ...
+    }
+}
+```
+
+Now to change the damage, we will iterate over all the DDD damage types that are registered. We'll need to keep a running total of the damage inflicted so we know how much damage was inflicted total. We'll need that later. We'll modify the damage being inflicted to be `1-our radiant damage percentage amount`. For example, if we have Smite I, we'll decrease every other type's damage to be 80% of what it was and give that 20% we took off to radiant damage.
+
+```zenscript
+var damage = 0;
+for type in mods.ddd.damagetypes.IDDDDamageType.getAllTypes() {
+    if(event.getDamage(type) > 0) {
+        damage += event.getDamage(type);
+        event.setDamage(type, (1-amount)*event.getDamage(type));
+    }
+}
+...
+```
+Now to give that removed damage to the radiant type. That's as simple as multiplying the damage that radiant does by `our radiant damage percentage amount` and add it to any existing radiant damage. Again, using Smite I as an example, we'd be multiplying our total damage by 0.2 and adding it to any existing radiant damage.
+
+```zenscript
+event.setDamage(<dddtype:radiant>, event.getDamage(<dddtype:radiant>) + amount*damage);
+```
+
+We'll add whatever imports we need and we're done! Our final script looks like this:
+```zenscript
+#modloaded distinctdamagedescriptions
+import crafttweaker.entity.IEntityLivingBase;
+import mods.ddd.events.DetermineDamageEvent;
+
+mods.ddd.events.DDDEvents.onDetermineDamage(function(event as mods.ddd.events.DetermineDamageEvent) {
+    if(event.attacker instanceof IEntityLivingBase) {
+        val attacker as IEntityLivingBase = event.attacker;
+        val item = attacker.mainHandHeldItem;
+        if(!isNull(item) && item.isEnchanted) {
+            for enchant in item.enchantments {
+                if(enchant.definition.id == <enchantment:minecraft:smite>.id) {
+                    val amount = min(1, 0.2*enchant.level);
+                    var damage = 0;
+                    for type in mods.ddd.damagetypes.IDDDDamageType.getAllTypes() {
+                        if(event.getDamage(type) > 0) {
+                            damage += event.getDamage(type);
+                            event.setDamage(<dddtype:radiant>, event.getDamage(<dddtype:radiant>) + amount*damage);
+                        }
+                    }
+                    event.setDamage(<dddtype:radiant>, (1+amount)*event.getDamage(<dddtype:radiant>));
+                }
+            }
+        }
+    }
+});
+```
+In practice, let's say we enchant an Iron Sword (80% Slashing, 20% Piercing, 6 damage base) with Smite III. This is the following change:
+
+| Type | Damage Initially | Damage After |
+|:-----|-----------------:|-------------:|
+|Slashing| 4.8 | 1.92 |
+|Piercing| 1.2 | 0.48 |
+|Radiant| 0 | 3.6 |
+|Total| 6 | 6 |
+
+Note the total damage didn't change, we just inflicted more radiant damage! Now Smite will destroy Zombies and Skeletons with ease given their default radiant weakness!
