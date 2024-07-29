@@ -45,5 +45,5 @@ List&lt;CreatureTypeDefinition&gt; getAllTypes();
 ##### Chaining?
 Chaining is the process of being able to "chain" multiple method calls together. This is only really possible when a method on an object returns itself, so that you can do more things with it in the same line
 ```zenscript
-<dddcreaturetype:eldritch>.setCritImmunity(true).setPotionImmunity(<potion:minecraft:wither>, true).setPotionImmunity(<potion:scalingfeast:softstomach>, true).addEntityToType(<abyssalcraft:lessershoggoth>);
+<dddcreaturetype:eldritch>.setCritImmunity(true).setPotionImmunity(<potion:minecraft:wither>, true).setPotionImmunity(<potion:scalingfeast:softstomach>, true).addEntityToType(<entity:abyssalcraft:lessershoggoth>);
 ```
