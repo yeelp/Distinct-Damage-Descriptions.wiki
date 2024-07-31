@@ -63,7 +63,7 @@ Altogether, our script looks like this:
 
 val dist = mods.ddd.distributions.DistributionBuilder.create("lightningArrow");
 
-dist.setWeight(<dddtype:lightning>, 1);
+dist.setWeight("lightning", 1);
 dist.isContextApplicable = function(thisDist, src, target) {
     //Check for thundering, also check for surface world (like the Overworld)
     if(!target.world.isSurfaceWorld() || !target.world.worldInfo.isThundering()) {
