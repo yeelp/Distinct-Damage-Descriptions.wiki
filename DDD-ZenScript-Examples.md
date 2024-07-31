@@ -18,7 +18,7 @@ To start, we'll create a new `.zs` file. You can name it whatever you like. We'l
 
 val dist = mods.ddd.distributions.DistributionBuilder.create("lightningArrow");
 
-dist.setWeight(<dddtype:lightning>, 1);
+dist.setWeight("lightning", 1);
 ```
 
 That's the easy part, Now we need to set the distribution's context using the `isContextApplicable` ZenSetter. Remember, the distribution's [context function](https://github.com/yeelp/Distinct-Damage-Descriptions/wiki/DistributionBuilder#setting-the-distributions-context) is a function that returns `true` if the distribution should be used and `false` if it shouldn't. It takes this distribution (an [`ICustomDistribution`](https://github.com/yeelp/Distinct-Damage-Descriptions/wiki/ICustomDistribution)), the [`IDamageSource`](https://docs.blamejared.com/1.12/en/Vanilla/Damage/IDamageSource) involved and the ***attacked*** [`IEntityLivingBase`](https://docs.blamejared.com/1.12/en/Vanilla/Entities/IEntityLivingBase) (in this case, it will effectively represent the target our Skeleton is shooting). For this example, we'll assign the following names to these three parameters:
