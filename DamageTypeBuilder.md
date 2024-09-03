@@ -26,7 +26,6 @@ exampleDamageType.setPhysical(); //Sets the type category to Physical
 exampleDamageType.setSpecial(); //Sets the type category to Special (which is the default)
 ```
 
-###
 ### ZenProperties
 These are the properties you can get and set for the damage type in the DamageTypeBuilder.
 |ZenProperty Name|Type|Notes|
@@ -35,7 +34,8 @@ These are the properties you can get and set for the damage type in the DamageTy
 |displayName|string|This is the display name that will appear on tooltips and the like. Typically, if you create a damage type with the `name` "name" you'd likely want to set the `displayName` to "Name", but this restriction is not enforced. If you don't set this property before calling `register()`, DDD will use `name` as `displayName`. It will complain and give you a warning though, as most times you *want* to set a display name, and DDD will assume you forgot.|
 |deathMessageNoAttacker|string|This is the death message DDD will use if `Use Custom Death Messages` is enabled in the config and when a player or tamed wolf is killed by this damage type and the cause was not another mob (such as it being environmental). Use `#defender` as a placeholder for where you want the killed entity's name to go in the death message. If this isn't set before calling `register()`, DDD will not display a different death message and Minecraft will display a normal death message instead.|
 |deathMessageHasAttacker|string|This is the death message DDD will use if `Use Custom Death Messages` is enabled in the config and when a player or tamed wolf is killed by this damage type and the caused was another mob. Use `#defender` as a placeholder for where you want the killed's entity's name to go in the death message, and use `#attacker` for where you want the attacker's name to go. If this isn't set before calling `register()`, DDD will not display a different death message and Minecraft will display a normal death message instead.|
-|color|int|this is the color that the damage type's name will appear as. This should be a valid hex color. (Anywhere from 0x000000 to 0xFFFFFF). It defaults to 0xFFFFFF which is white.|
+|color|int|This is the color that the damage type's name will appear as. This should be a valid hex color. (Anywhere from 0x000000 to 0xFFFFFF). It defaults to 0xFFFFFF which is white.|
+|hidden|boolean|This determines if this type should show up on tooltips. For more information on what hiding damage types does, see [Hiding Damage Types](https://github.com/yeelp/Distinct-Damage-Descriptions/wiki/IDDDDamageType#hiding_damage_types). It defaults to false, which allows this type to show up in tooltips.|
 
 ### ZenMethods
 void setPhysical();
