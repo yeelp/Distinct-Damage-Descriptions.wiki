@@ -36,10 +36,10 @@ By default, only DDD's Normal and Unknown types are hidden types (the Unknown ty
 
 #### ZenMethods
 void hideType();
-- Hides a type from showing up on tooltips. See [Hiding Damage Types](https://github.com/yeelp/Distinct-Damage-Descriptions/wiki/IDDDDamageType#Hiding_Damage_Types).
+- Hides a type from showing up on tooltips. See [Hiding Damage Types](https://github.com/yeelp/Distinct-Damage-Descriptions/wiki/IDDDDamageType#hiding_damage_types).
 
 void unhideType();
-- Unhides a type from showing up on tooltips. See [Hiding Damage Types](https://github.com/yeelp/Distinct-Damage-Descriptions/wiki/IDDDDamageType#Hiding_Damage_Types).
+- Unhides a type from showing up on tooltips. See [Hiding Damage Types](https://github.com/yeelp/Distinct-Damage-Descriptions/wiki/IDDDDamageType#hiding_damage_types).
 
 #### Static ZenMethods
 Static ZenMethods have to be called on the ZenClass
