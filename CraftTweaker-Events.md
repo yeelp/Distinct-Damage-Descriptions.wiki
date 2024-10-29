@@ -34,6 +34,8 @@ mods.ddd.events.DDDEvents.event_handle_zenmethod(function(event as mods.ddd.even
 
 You can consult the following table below, which outlines the events available. The left column is the ZenMethod you call on `mods.ddd.events.DDDEvents` and the right column is what you should cast the event as. (The events in the right column will link to their respective wiki page).
 
+**Note**: DDD's AssignMobResistancesEvent was removed as of version 1.7.
+
 |      ZenMethod      |          DDD Event Class          |
 |:--------------------|:----------------------------------|
 |onDetermineDamage    |[`mods.ddd.events.DetermineDamageEvent`](https://github.com/yeelp/Distinct-Damage-Descriptions/wiki/IDetermineDamageEvent) |
