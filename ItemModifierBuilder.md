@@ -18,7 +18,7 @@ There are three static ZenMethods you can used depending on which kind of item m
 Note item damage modifiers will scale the resulting damage distribution to 100% total weight. See [The ModifierBuilder section on how the modifier applies](https://github.com/yeelp/Distinct-Damage-Descriptions/wiki/ModifierBuilder#How-does-the-modifier-apply).
 
 ### The modifier function
-The ItemModifierBuilder uses an additional ZenProperty of type [isModifierApplicableForItemStack](https://github.com/yeelp/Distinct-Damage-Descriptions/wiki/isModifierApplicableForItemStack) to determine if the modifier is applicable to the item stack.
+The ItemModifierBuilder uses an additional ZenProperty of type [IsModifierApplicableForItemStack](https://github.com/yeelp/Distinct-Damage-Descriptions/wiki/isModifierApplicableForItemStack) to determine if the modifier is applicable to the item stack.
 
 ### ZenProperties
 |Zen Property Name|Type|Notes|
