@@ -15,7 +15,7 @@ This ZenClass extends [ModifierBuilder](https://github.com/yeelp/Distinct-Damage
 To create a resistances modifier, use the statis `create(string)` ZenMethod. The name of the modifier must be unique amongst all other resistances modifiers!
 
 ### The modifier function
-The ResistancesModifierBuilder uses an additional ZenProperty of the type [isModifierApplicableForEntityLivingBase](https://github.com/yeelp/Distinct-Damage-Descriptions/wiki/isModifierApplicableForEntityLivingBase) to determine if the modifier is applicable to the mob.
+The ResistancesModifierBuilder uses an additional ZenProperty of the type [IsModifierApplicableForEntityLivingBase](https://github.com/yeelp/Distinct-Damage-Descriptions/wiki/IsModifierApplicableForEntityLivingBase) to determine if the modifier is applicable to the mob.
 
 ### Additional things that are unique to ResistancesModifierBuilder
 The ResistancesModifierBuilder has some additional properties and fields that can be changed that other ModifierBuilders do not. These fields and properties are for setting mob adaptability status, adaptability amount, and immunities.
