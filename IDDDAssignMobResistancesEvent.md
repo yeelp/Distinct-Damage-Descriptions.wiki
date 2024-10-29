@@ -1,4 +1,4 @@
-**THIS EVENT WAS REMOVED AS OF DDD 1.7! Use [ResistancesModifiers](https://github.com/yeelp/Distinct-Damage-Descriptions/wiki/ResistancesModifierBuilder) and other CraftTweaker on spawn events instead!** This article is left here to document the removed feature for older versions of DDD
+**THIS EVENT WAS REMOVED AS OF DDD 1.7! Use [ResistancesModifiers](https://github.com/yeelp/Distinct-Damage-Descriptions/wiki/ResistancesModifierBuilder) and other CraftTweaker on spawn events instead!** This article is left here to document the removed feature for older versions of DDD.
 
 This event is fired when a mob is spawned in the world. It is only ever fired once per mob. It is even fired for players too (it will fire once for each player when they join the world for the first time, and never again), so keep that in mind. This event is designed to allow you to alter a mob's resistances permanently when they spawn to create conditional resistances such as mobs having special resistances when spawned in certain dimensions, etc.
 
