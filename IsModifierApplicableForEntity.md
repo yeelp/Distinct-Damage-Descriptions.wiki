@@ -1,4 +1,4 @@
-isModifierApplicableForEntity is a function type used in DDD's [ProjectileModifierBuilder](https://github.com/yeelp/Distinct-Damage-Descriptions/wiki/ProjectileModifierBuilder). It is a function with the following signature:
+IsModifierApplicableForEntity is a function type used in DDD's [ProjectileModifierBuilder](https://github.com/yeelp/Distinct-Damage-Descriptions/wiki/ProjectileModifierBuilder). It is a function with the following signature:
 ```
 boolean handle(IEntity)
 ```
