@@ -23,7 +23,7 @@ The ItemModifierBuilder uses an additional ZenProperty of type [isModifierApplic
 ### ZenProperties
 |Zen Property Name|Type|Notes|
 |:----------------|:---|:----|
-|isModifierApplicable|[isModifierApplicableForItemStack](https://github.com/yeelp/Distinct-Damage-Descriptions/wiki/isModifierApplicableForItemStack)|This function determines if the modifier is applicable to the given item stack.|
+|isModifierApplicable|[IsModifierApplicableForItemStack](https://github.com/yeelp/Distinct-Damage-Descriptions/wiki/isModifierApplicableForItemStack)|This function determines if the modifier is applicable to the given item stack.|
 
 #### Static ZenMethods
 ItemModifierBuilder createItemDamageModifier(string);
