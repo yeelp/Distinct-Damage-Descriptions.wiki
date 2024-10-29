@@ -12,7 +12,7 @@ import mods.ddd.modifiers.ResistancesModifierBuilder;
 This ZenClass extends [ModifierBuilder](https://github.com/yeelp/Distinct-Damage-Descriptions/wiki/ModifierBuilder). So anything accessible from that ZenClass is accessible from ResistancesModifierBuilder, including all ZenProperties.
 
 ### Creating a resistances modifier
-To create a resistances modifier, use the statis `create(string)` ZenMethod. The name of the modifier must be unique amongst all other resistances modifiers!
+To create a resistances modifier, use the static `create(string)` ZenMethod. The name of the modifier must be unique amongst all other resistances modifiers!
 
 ### The modifier function
 The ResistancesModifierBuilder uses an additional ZenProperty of the type [IsModifierApplicableForEntityLivingBase](https://github.com/yeelp/Distinct-Damage-Descriptions/wiki/IsModifierApplicableForEntityLivingBase) to determine if the modifier is applicable to the mob.
