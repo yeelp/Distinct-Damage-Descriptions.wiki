@@ -36,6 +36,11 @@ CreatureTypeDefinition removeEntityFromType([IEntityDefinition](https://docs.bla
 - Removes the entity from this creature type. All entities in game that currently have this type will keep it, but new entities described by the `IEntityDefinition` will new longer have this creature type on spawning.
 - Returns itself for chaining.
 
+CreatureTypeDefinition setFlammable(boolean);
+- Since DDD 1.7
+- Sets entities of this type to being flammable or not. Flammable (set to true) entities will catch fire as normal, whereas entities that are not flammable (set to false) will not catch fire from any source.
+- defaults to true.
+
 ##### Static ZenMethods
 Static ZenMethods have to be called on the class.
 
