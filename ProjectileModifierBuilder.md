@@ -13,13 +13,13 @@ This ZenClass extends [ModifierBuilder](https://github.com/yeelp/Distinct-Damage
 To create a projectile modifier, use the static `create(string)` ZenMethod. Note the modifier will scale the resulting damage distribution to 100% total weight. See [The ModifierBuilder section on how the modifier applies](https://github.com/yeelp/Distinct-Damage-Descriptions/wiki/ModifierBuilder#How-does-the-modifier-apply). Also note that the internal names of projectile modifiers are shared with mob damage modifiers and must be unique.
 
 ### The modifier function
-The ProjectileModifierBuilder uses an additional ZenProperty of type [isModifierApplicableForEntity](https://github.com/yeelp/Distinct-Damage-Descriptions/wiki/isModifierApplicableForEntity) to determine if the modifier is applicable to the entity.
+The ProjectileModifierBuilder uses an additional ZenProperty of type [IsModifierApplicableForEntity](https://github.com/yeelp/Distinct-Damage-Descriptions/wiki/isModifierApplicableForEntity) to determine if the modifier is applicable to the entity.
 
 ### ZenProperties
 
 |ZenProperty Name|Type|Notes|
 |:---------------|:---|:----|
-|isModifierApplicable|[isModifierApplicableForEntity](https://github.com/yeelp/Distinct-Damage-Descriptions/wiki/isModifierApplicableForEntity)|This function determines if the modifier is applicable for the given entity (which would be a projectile)|
+|isModifierApplicable|[IsModifierApplicableForEntity](https://github.com/yeelp/Distinct-Damage-Descriptions/wiki/isModifierApplicableForEntity)|This function determines if the modifier is applicable for the given entity (which would be a projectile)|
 
 #### Static ZenMethod
 ProjectileModifierBuilder create(string);
