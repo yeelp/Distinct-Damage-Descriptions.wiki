@@ -13,12 +13,12 @@ This ZenClass extends [ModifierBuilder](https://github.com/yeelp/Distinct-Damage
 To create a mob damage modifier, use the static `create(string)` ZenMethod. Note the modifier will scale the resulting damage distribution to 100% total weight. See [The ModifierBuilder section on how the modifier applies](https://github.com/yeelp/Distinct-Damage-Descriptions/wiki/ModifierBuilder#How-does-the-modifier-apply). Also note that the internal names of mob damage modifiers are shared with projectile modifiers and must be unique.
 
 ### The modifier function
-The MobDamageModifierBuilder uses an additional ZenProperty of the type [isModifierApplicableForEntityLivingBase](https://github.com/yeelp/Distinct-Damage-Descriptions/wiki/isModifierApplicableForEntityLivingBase) to determine if the modifier is applicable to the mob.
+The MobDamageModifierBuilder uses an additional ZenProperty of the type [IsModifierApplicableForEntityLivingBase](https://github.com/yeelp/Distinct-Damage-Descriptions/wiki/isModifierApplicableForEntityLivingBase) to determine if the modifier is applicable to the mob.
 
 ### ZenProperties
 |ZenProperty Name|Type|Notes|
 |:---------------|:---|:----|
-|isModifierApplicable|[isModifierApplicableForEntityLivingBase](https://github.com/yeelp/Distinct-Damage-Descriptions/wiki/isModifierApplicableForEntityLivingBase)|This function determines if the modifier is applicable for the given entity living base.|
+|isModifierApplicable|[IsModifierApplicableForEntityLivingBase](https://github.com/yeelp/Distinct-Damage-Descriptions/wiki/isModifierApplicableForEntityLivingBase)|This function determines if the modifier is applicable for the given entity living base.|
 
 #### Static ZenMethod
 MobDamageModifierBuilder create(string)
