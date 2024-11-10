@@ -5,6 +5,7 @@
 ### Enchantments
 ##### - [Brute Force](https://github.com/yeelp/Distinct-Damage-Descriptions/wiki/Brute-Force)
 ##### - [Sly Strike](https://github.com/yeelp/Distinct-Damage-Descriptions/wiki/Sly-Strike)
+### [Commands](https://github.com/yeelp/Distinct-Damage-Descriptions/wiki/Commands)
 ***
 ## Mod Integration
 ### [Lycanite's Mobs](https://github.com/yeelp/Distinct-Damage-Descriptions/wiki/Lycanite's-Mobs)
