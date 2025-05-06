@@ -23,7 +23,7 @@ The ProjectileModifierBuilder uses an additional ZenProperty of type [IsModifier
 
 #### Static ZenMethod
 ProjectileModifierBuilder create(string);
-- Creates a new ProjectileModifierBuilder with the internal name specified. *Before 1.8*, this must be unique between projectile and mob damage modifiers.
+- Creates a new ProjectileModifierBuilder with the internal name specified. Note that *before 1.8*, this must be unique between projectile and mob damage modifiers.
 
 ### Example
 This script causes projectiles shot during a lightning storm to inflict 100% lightning damage instead of whatever damage they normally do.
