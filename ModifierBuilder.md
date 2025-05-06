@@ -11,7 +11,7 @@ import mods.ddd.modifiers.ModifierBuilder;
 ```
 
 ### Creating a Modifier
-To create a modifier, you'll need to call a static ZenMethod on one of the subclasses of ModifierBuilder, depending on the kind of modifier you want to make. Each static ZenMethod requires a string as an argument; this is the modifier name! Much like the [DamageTypeBuilder](https://github.com/yeelp/Distinct-Damage-Descriptions/wiki/DamageTypeBuilder), the names provided here must be unique! Note that Mob Damage modifiers and Projectile Damage modifiers are registered in the same registry, so their names must be unique amongst each other. Other modifiers only need to have unique names amongst other modifiers of the same type.
+To create a modifier, you'll need to call a static ZenMethod on one of the subclasses of ModifierBuilder, depending on the kind of modifier you want to make. Each static ZenMethod requires a string as an argument; this is the modifier name! Much like the [DamageTypeBuilder](https://github.com/yeelp/Distinct-Damage-Descriptions/wiki/DamageTypeBuilder), the names provided here must be unique! Note that *before 1.8*, Mob Damage modifiers and Projectile Damage modifiers are registered in the same registry, so their names must be unique amongst each other. Other modifiers only need to have unique names amongst other modifiers of the same type.
 
 | Type of Modifier | ZenClass Used | Static ZenMethod called |
 |:----------------:|:-------------:|:-----------------------:|
@@ -35,7 +35,7 @@ itemMod.build();
 Making changes past this point won't change the modifier that was created. The modifier itself doesn't exist yet, all this does is queue the modifier to be registered. DDD does the registration itself a little later on startup.
 
 ### When does the modifier apply?
-The ModifierBuilder subclasses have a ZenProperty that determines if the modifier should apply to a given 'thing'. The type of this ZenProperty is a function, but the function arguments depend on what the modifier applies to. For example, for any modifier that modifies an item stack, their function will take an IItemStack as their argument. Check to specific wiki page for a particular ModifierBuilder subclass to learn what the function signature is.
+The ModifierBuilder subclasses have a ZenProperty that determines if the modifier should apply to a given 'thing'. The type of this ZenProperty is a function, but the function arguments depend on what the modifier applies to. For example, for any modifier that modifies an item stack, their function will take an IItemStack as their argument. Check the specific wiki page for a particular ModifierBuilder subclass to learn what the function signature is.
 
 Regardless of the signature, the function either returns true or false, depending on if the modifier is applicable to the given 'thing'.
 
