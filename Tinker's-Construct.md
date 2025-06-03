@@ -1,4 +1,3 @@
-# Tinker's Integration
 DDD adds special integration with Tinker's Construct. The integration introduces a system that defines how distributions work for Tinker tools. Tinker tool distributions have three properties that determine the distribution: Tool Bias, Material Bias and Material Influence.
 
 ## Tool Bias
