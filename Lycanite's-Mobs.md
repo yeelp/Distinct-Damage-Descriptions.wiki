@@ -6,7 +6,7 @@ DDD sets the distribution of Crafted Equipment to be dependent on their pieces. 
 For example, the default config value for a Grue Claw is 50% slashing, 25% necrotic, and 25% psychic. So, a piece of Crafted Equipment with a Grue Claw in the blade slot inherits the same distribution. For something like a Vapula Crystal which is an axe part, having one Vapula Crystal will cause the equipment to inherit just the distribution of the Vapula Crystal (80% piercing, 20% bludgeoning), but if a second axe part is used, like a Geonach Fist (100% bludgeoning), the equipment's distribution will be the average of the Vapula Crystal's distribution and the Geonach Fist's distribution (40% piercing, 60% bludgeoning).
 
 ## Special Distributions
-DDD adds certain damage distributions for certain sources of damage added by Lycanite's Mobs. In particular, DDD adds the following damage distributions:
+DDD adds certain damage distributions for certain sources of damage added by Lycanite's Mobs. In particular, DDD adds the following damage distributions (they can be changed in the config, these are the default settings for them):
 
 Scorchfire - 50% fire, 50% force
 
