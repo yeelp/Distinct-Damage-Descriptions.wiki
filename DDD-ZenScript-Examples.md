@@ -290,7 +290,7 @@ trueDist.build();
 Now some mods may add additional creeper variants. What about them? If the creeper variant can be powered, the same flag is likely to be used so there's no problem there. However, we can create a [CreatureTypeDefinition](https://github.com/yeelp/Distinct-Damage-Descriptions/wiki/CreatureTypeDefinition) that represents all the creepers we have in our pack, and add all those creepers to that type. Then instead of checking the `IEntityDefinition` id, we can instead check the mob for its creature type to see if it has this "creeper" creature type.
 
 ## Enchantment Damage
-In this example, we'll have the Smite enchantment cause a weapon to do more radiant damage. This won't add extra damage; we'll just alter the damage it inflicts on hit.
+In this example, we'll have the Smite enchantment cause a weapon to do more radiant damage. This won't add extra damage; we'll just alter the damage it inflicts on hit. As of 1.7.0, this is better accomplished by using an [ItemModifierBuilder](https://github.com/yeelp/Distinct-Damage-Descriptions/wiki/ItemModifierBuilder) instead.
 
 We'll use DDD's [`DetermineDamageEvent`](https://github.com/yeelp/Distinct-Damage-Descriptions/wiki/IDetermineDamageEvent) to change the damage that gets inflicted if Smite is present. We'll effectively shift the item's damage distribution to be 20% "more" radiant damage per level of Smite.
 
