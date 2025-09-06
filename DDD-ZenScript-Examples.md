@@ -289,6 +289,18 @@ trueDist.build();
 
 Now some mods may add additional creeper variants. What about them? If the creeper variant can be powered, the same flag is likely to be used so there's no problem there. However, we can create a [CreatureTypeDefinition](https://github.com/yeelp/Distinct-Damage-Descriptions/wiki/CreatureTypeDefinition) that represents all the creepers we have in our pack, and add all those creepers to that type. Then instead of checking the `IEntityDefinition` id, we can instead check the mob for its creature type to see if it has this "creeper" creature type.
 
+One thing you may have experienced is if a mob with adaptive resistance survives one of these explosions. In this case, it might adapt to the true damage , defeating our whole "true damage bypasses mob resistances". See, our True damage type isn't anything special; it's just a damage type that we specifically not give any mobs resistance or immunity to. We also don't give any armor any effectiveness to this True damage type either. This means damage caused by this type will skip through armor and resistances because nothing interacts with it with the way we would set up our configs. But since it is just a damage type, mobs can adapt to it. We can either allow that if we want, or if we want to prevent that, we'll need another ZenScript to listen to an [`IUpdateAdaptiveResistanceEvent`](https://github.com/yeelp/Distinct-Damage-Descriptions/wiki/IUpdateAdaptiveResistanceEvent) an remove True damage from the list of types a mob can adapt to.
+
+```zenscript
+#modloaded distinctdamagedescriptions
+
+mods.ddd.events.DDDEvents.onUpdateAdaptiveResistances(function(event as mods.ddd.events.UpdateAdaptiveResistanceEvent) {
+    event.ignoreType(<dddtype:true>);
+});
+```
+
+Whether True damage was inflicted or not, this will remove true damage from the map of damage a mob adapts to, preventing mobs from adapting to True damage.
+
 ## Enchantment Damage
 In this example, we'll have the Smite enchantment cause a weapon to do more radiant damage. This won't add extra damage; we'll just alter the damage it inflicts on hit. As of 1.7.0, this is better accomplished by using an [ItemModifierBuilder](https://github.com/yeelp/Distinct-Damage-Descriptions/wiki/ItemModifierBuilder) instead.
 
