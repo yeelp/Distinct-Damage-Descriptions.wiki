@@ -82,7 +82,7 @@ dist.isContextApplicable = function(thisDist, src, target) {
 dist.build();
 ```
 
-You could extends this script with additional checks for Strays and Wither Skeletons for extra functionality!
+You could extend this script with additional checks for Strays and Wither Skeletons for extra functionality!
 
 ## Mobs Immune to Diamond Weapons
 For our next example, lets make certain mobs immune to diamond weapons. For this, we'll be [creating creature types](https://github.com/yeelp/Distinct-Damage-Descriptions/wiki/CreatureTypeDefinition) to lump the mobs we want immune together and then we'll use a [GatherDefensesEvent](https://github.com/yeelp/Distinct-Damage-Descriptions/wiki/IGatherDefensesEvent) to make give these mobs temporary immunity when hit with diamond weapons.
