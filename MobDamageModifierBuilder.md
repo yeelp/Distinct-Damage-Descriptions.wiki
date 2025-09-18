@@ -22,7 +22,7 @@ The MobDamageModifierBuilder uses an additional ZenProperty of the type [IsModif
 
 #### Static ZenMethod
 MobDamageModifierBuilder create(string)
-- Create a new MobDamageModifierBuilder with the specified name as its internal name. Note that *before 1.8", this must be unique between mob damage modifiers and projectile modifiers.
+- Create a new MobDamageModifierBuilder with the specified name as its internal name. Note that *before 1.8*, this must be unique between mob damage modifiers and projectile modifiers.
 
 ### Example
 This script causes mobs in the End to reallocate 25% of their damage as psychic damage.
