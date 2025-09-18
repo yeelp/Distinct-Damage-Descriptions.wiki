@@ -48,4 +48,4 @@
   - #### [IsModifierApplicableForEntity](https://github.com/yeelp/Distinct-Damage-Descriptions/wiki/IsModifierApplicableForEntity)
   - #### [IsModifierApplicableForEntityLivingBase](https://github.com/yeelp/Distinct-Damage-Descriptions/wiki/IsModifierApplicableForEntityLivingBase)
   - #### [IsModifierApplicableForItemStack](https://github.com/yeelp/Distinct-Damage-Descriptions/wiki/IsModifierApplicableForItemStack)
-### [ZenScript Examaples](https://github.com/yeelp/Distinct-Damage-Descriptions/wiki/DDD-ZenScript-Examples)
+### [ZenScript Examples](https://github.com/yeelp/Distinct-Damage-Descriptions/wiki/DDD-ZenScript-Examples)
