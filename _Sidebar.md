@@ -16,6 +16,7 @@
 ### [Baubles](https://github.com/yeelp/Distinct-Damage-Descriptions/wiki/Baubles)
 ### [Electroblob's Wizardry](https://github.com/yeelp/Distinct-Damage-Descriptions/wiki/Electroblob's-Wizardry)
 ### [Thaumcraft](https://github.com/yeelp/Distinct-Damage-Descriptions/wiki/Thaumcraft)
+### [Ender Skills](https://github.com/yeelp/Distinct-Damage-Descriptions/wiki/Ender-Skills)
 ## [CraftTweaker](https://github.com/yeelp/Distinct-Damage-Descriptions/wiki/CraftTweaker)
 ### [Capabilities](https://github.com/yeelp/Distinct-Damage-Descriptions/wiki/CraftTweaker-Capabilities)
 #### - [CreatureType](https://github.com/yeelp/Distinct-Damage-Descriptions/wiki/CreatureType)
