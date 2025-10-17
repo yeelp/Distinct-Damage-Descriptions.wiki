@@ -50,3 +50,4 @@
   - #### [IsModifierApplicableForEntityLivingBase](https://github.com/yeelp/Distinct-Damage-Descriptions/wiki/IsModifierApplicableForEntityLivingBase)
   - #### [IsModifierApplicableForItemStack](https://github.com/yeelp/Distinct-Damage-Descriptions/wiki/IsModifierApplicableForItemStack)
 ### [ZenScript Examples](https://github.com/yeelp/Distinct-Damage-Descriptions/wiki/DDD-ZenScript-Examples)
+## [For Modders](https://github.com/yeelp/Distinct-Damage-Descriptions/wiki/For-Modders)
