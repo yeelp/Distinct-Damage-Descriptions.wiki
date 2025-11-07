@@ -102,12 +102,51 @@ Used mainly in CraftTweaker scripts, creature types can group certain mobs toget
 #### IDDDCombatTracker
 This is where the individual combat calculations are done that are entity specific. Combat calculations are shared with [`DDDCombatCalculations`](https://github.com/yeelp/Distinct-Damage-Descriptions/blob/master/src/main/java/yeelp/distinctdamagedescriptions/util/lib/damagecalculation/DDDCombatCalculations.java) which serves as an event handler to listing to `LivingAttack`, `LivingHurt` and `LivingDamage` events, pass specific info to the combat tracker and then operate on what the tracker does afterwards. Unless you're drastically trying to alter how DDD does calculations or are trying to simulate combat in an unusual way, you probably aren't going to need this.
 
+### IPriority
+`IPriority` is an parent interface extended by many of DDD's other interfaces. `IPriority` is an important interface as it imposes an ordering on predefined distributions, similar to `Comparable`. In fact, `IPriority` merely extends `Comparable<IPriority>`. The only thing that `IPriority` is used for over just using `Comparable` is how it defines a priority system; objects with a higher priority are sorted to be first in an ordered Collection compared to objects of a lower priority. It is effectively reverse ordering on `Integer`. `IPriority` has a default implementation for its `priority` method which returns 0. If you need your predefined distribution to be checked before certain other predefined distributions, return a number that is larger than the priority of whichever distributions you want yours to be checked before.
+
+### IHasCreationSource
+`IHasCreationSource` is mainly used for debugging; to know what distribution, damage type, creature type or modifier came from what source. The interface includes an enum of the sources DDD uses internally but you may find it more useful to use your own. You can, because you aren't limited to using just the sources laid out in the Source enum. Just return `Source.OTHER` in `getCreationSource` and then return whatever String you like in `getCreationSourceString` `getCreationSourceString` is the method that will be called when retrieving sources.
+
 ### DDDDamageType
 Stored in the `api` package since it is a way to interact with DDD. Typically, you'll be getting specific damage types through the [registries](#registries). You usually won't need to do anything specific with a `DDDDamageType`, it stores information about formatting, death messages and if it is a custom registered type (like through CraftTweaker). You can hide or unhide types so they don't show up on tooltips here. Types also store if they are physical or special here. This category isn't used that much with DDD but it is an option. In particular, DDD only uses it to display physical types (which by default are slashing, piercing and bludgeoning) first in tooltips.
 
+If you wish to add more damage types, you're best off creating instances of [`DDDCustomDamageType`](https://github.com/yeelp/Distinct-Damage-Descriptions/blob/master/src/main/java/yeelp/distinctdamagedescriptions/api/impl/DDDCustomDamageType.java). Just provide the arguments to the constructor. **BE SURE TO USE THE CONSTRUCTOR THAT REQUIRES A `Source`!** If you don't, your damage type won't be usable if you have `useCustomDamageTypesFromJSON` set to `false` as the default Source for custom damage types is JSON.
+
+If you need more control, you can of course extend `DDDCustomDamageType` for your own purposes.
+
 ### DDDPredefinedDistribution
+Predefined Distributions are how most mod compat usually works. A mod introduces a unique damage source or unique system that deals damage, and DDD needs a way to classify it. This would be for situations not tied to a specific item or mob i.e. Lycanites Mobs' Acid and Sharacid would fall into this category.
+
+A Predefined Distribution has a few components that make it up. The first is a quick switch to determine if the distribution is enabled. If you have some configuration to disable certain features, you may wish to tie the distribution to those switches so that it won't be used to classify anything if disabled. The second is an internal name used for debugging purposes. The last is the actual distribution that makes it up.
+
+A Predefined Distribution has two methods that concern the actual distribution. The first is `getDamageDistribution` and the second is `getTypes`. Both of these methods take a non null `DamageSource` and non null `EntityLivingBase` (the target taking damage) and return a damage distribution (or a set of types) if the damage source and target match whatever context in which the distribution should apply. Note that these methods should be consistent with one another. That is to say:
+
+- If `getDamageDistribution` returns an empty `Optional`, then `getTypes` should return an empty `Set`.
+- Otherwise, `getDamageDistribution(src, target).get().getCategories()` should contain the same damage types as `getTypes(src, target)`.
+
+Both methods are provided in case some implementations differ slightly in getting applicable types versus getting a full damage distribution; i.e. some Predefined Distributions that build IDamageDistribution implementations on the fly - those would much rather return just the set of applicable types whenever that is the only information needed instead of building a IDamageDistribution implementation for the caller just for the caller to only get the types. However, in most instances, you may find your implementation looking like:
+```java
+@Override
+public Set<DDDDamageType> getTypes(@Nonnull DamageSource src, @Nonnull EntityLivingBase target) {
+    return this.getDamageDistribution(src, target).map(IDamageDistribution::getCategories).orElse(Collections.emptySet());
+}
+```
+This will return the categories of the damage distribution if it exists and an empty set otherwise, which is consistent with the contract for DDDPredefinedDistributions.
+
+DDD provides two abstract implementations for DDDPredefinedDistributions you can extend which does some of the leg work for you.
+
+The first is [`AbstractSingleTypeDist`](https://github.com/yeelp/Distinct-Damage-Descriptions/blob/master/src/main/java/yeelp/distinctdamagedescriptions/api/impl/dists/AbstractSingleTypeDist.java). This predefined distribution does what it says on the tin. If your distribution only uses a single type, you can extend this class to abstract away the whole idea of managing distributions and sets of types. Instead, just have `getType` return the type you want to use, and have `useType` return true when the distribution (which is a single type) should be used. `useType` basically replaces the `getDamageDistribution` method and simplifies the implementation to return true when it applies and false when it doesn't.
+
+The second implementation just lays most of the ground work: [`DDDAbstractPredefinedDistribution`](https://github.com/yeelp/Distinct-Damage-Descriptions/blob/master/src/main/java/yeelp/distinctdamagedescriptions/api/impl/dists/DDDAbstractPredefinedDistribution.java). This skeletal implementation just abstracts away the internal name and creation source into the constructor. But, chances are you want a different creation source than the built in enum options and want to override the `getCreationSourceString` method in [`IHasCreationSource`](#IHasCreationSource), so your mileage with this class may not be much.
 
 ### IDDDCapModifier
+These are modifiers that modify distributions or resistances. These modifiers are just `Map<DDDDamageType, Float>` that represents the modifications to make alongside additional information that defines how the modifications are made. The main methods are to determine if the modifier is `applicable` to the specified object (the class is parameterized so the generic here is anything that extends `ICapabilityProvider`), a method to determine what capability the modifier applies to using an enum, and a boolean to determine if the modifier reallocates weights to "make room" for the modifications it intends to make or it it makes modifications and then scales the weights to add to 100%. An example of scaling is if an original distribution of 50% slashing and 50% piercing received a modifier for 50% poison. 50% poison would be added to the distribution to be 50% slashing, 50% piercing and 50% poison. Then the weights would be scaled to add to 100% (which would be 33.33% slashing, 33.33% piercing and 33.33% poison). This is different from reallocating where 50% would be equally subtracted from the 50% slashing and 50% piercing before adding the 50% poison, giving 25% slashing, 25% piercing and 50% poison. Just note in the case of reallocation, the weights on the modifier are the weights the final capability will have (plus any weights from the original capability). Now this reallocation only really makes the most sense in the context of damage distributions, but it does work on the other capabilities too, it just reallocates based off the total weights, even if they do exceed 100%.
+
+#### IDDDResistanceModifier
+Resistance modifiers are an extension of regular modifiers that add additional methods for modifying adaptability and immunities. It has two sets of immunities to add and immunities to remove and methods to add and remove types from both of those sets. This does make some of the method names a little confusing, but they are documented.
+
+One other important note is the `setAdaptability` method, which takes a `Boolean`, and not a `boolean`. It takes a `Boolean` object so that you can pass `null`. Passing `null` will leave the mob's adaptability unchanged, whereas `true` or `false` will specifically ensure the mob either has or doesn't have adaptability, regardless if the mob was originally adaptive or not. Because of autoboxing, you can just pass the `boolean` primitives into this method just fine. You just also have the ability to pass `null`.
 
 ## Events
 
