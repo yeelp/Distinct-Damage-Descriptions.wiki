@@ -4,7 +4,7 @@ This section is for modders who want to write compatibility with DDD, or an addo
 Getting DDD working in your project is the same as what you would do if you wanted to contribute to DDD directly; you add it as a dependency. You can follow [the same steps outlined in the README](https://github.com/yeelp/Distinct-Damage-Descriptions?tab=readme-ov-file#adding-distinct-damage-descriptions-as-a-dependency) to add DDD as a dependency using the CurseMaven plugin.
 
 # What can I access with DDD?
-Pretty much everything is accessible if you're working with DDD using Java since you have the whole project as a dependency. But here's a collection of things a modder is most likely to interact with: DDD's API, Events and Registries.
+Pretty much everything is accessible if you're working with DDD using Java since you have the whole project as a dependency. But here's a collection of things a modder is most likely to interact with: DDD's API, Events, Configurations and Registries.
 
 ## API
 DDD's API is primarily how you access all of DDD's [capabilities](#The-Different-Capabilities). DDD's API is broken down into two components: and [Accessor](#ddds-accessor) and a [Mutator](#ddds-mutator). The Accessor is the primary part you'd use; that's the one that has all the methods to access capabilities. The Mutator is used for registering custom capabilities.
