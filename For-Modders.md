@@ -149,6 +149,22 @@ Resistance modifiers are an extension of regular modifiers that add additional m
 One other important note is the `setAdaptability` method, which takes a `Boolean`, and not a `boolean`. It takes a `Boolean` object so that you can pass `null`. Passing `null` will leave the mob's adaptability unchanged, whereas `true` or `false` will specifically ensure the mob either has or doesn't have adaptability, regardless if the mob was originally adaptive or not. Because of autoboxing, you can just pass the `boolean` primitives into this method just fine. You just also have the ability to pass `null`.
 
 ## Events
+DDD fires events during [damage calculation](https://github.com/yeelp/Distinct-Damage-Descriptions/wiki/Damage-Calculations) to allow those calculations to be influenced. All events are fired on the Forge Event Bus.
+
+### [DDDClassificationEvent](https://github.com/yeelp/Distinct-Damage-Descriptions/blob/master/src/main/java/yeelp/distinctdamagedescriptions/event/classification/DDDClassificationEvent.java).
+This abstract type of event is associated with classification events during DDD's calculations. None of these events are cancelable nor do they have any sort of result. These events have the context associated with the classification; the attacking entity (if there is one), the true attacking entity (if it exists; an example of this would be the skeleton that shot the arrow, not the arrow itself) the defending entity taking damage, and the `DamageSource` object. The `DamageSource` object hes its own methods to get the immediate source and the true source; these will return the same object as `getImmediateAttacker` and `getTrueAttacker` respectively.
+
+#### [DetermineDamageEvent](https://github.com/yeelp/Distinct-Damage-Descriptions/blob/master/src/main/java/yeelp/distinctdamagedescriptions/event/classification/DetermineDamageEvent.java)
+Fired as soon DDD classifies damage. It passes to the event the `DamageMap` (which recall from the [IDamageDistribution](#idamagedistribution) section is just a `Map<DDDDamageType, Float>`), which contains the damage being inflicted. Note this is not the distribution; but the damage that was distributed. You can work backwards to find the weights of the distribution that was used, but the distribution itself is not passed to the event. The `DamageMap` itself is also not accessible, but methods to get and set members of the map are. You can use the [registries](#registries) to get an `Iterable` of all the registered damage types and use that to query the map if you really must iterated over all values in the map.
+
+#### [GatherDefensesEvent](https://github.com/yeelp/Distinct-Damage-Descriptions/blob/master/src/main/java/yeelp/distinctdamagedescriptions/event/classification/GatherDefensesEvent.java)
+This event is fired when DDD classifies the resistances and immunities a mob has. It fires this event so the values (resistance or immunities) can be altered *for this damage calculation only*. For permanent changes, consider using a [modifier](#idddresistancemodifier). It uses a `ResistMap` which maps damage types to the resistances the mob has to that type. It, much like the `DamageMap` is just a `Map<DDDDamageType, Float>`.
+
+### [DDDCalculationEvent](https://github.com/yeelp/Distinct-Damage-Descriptions/blob/master/src/main/java/yeelp/distinctdamagedescriptions/event/calculation/DDDCalculationEvent.java)
+
+#### [ShieldBlockEvent](https://github.com/yeelp/Distinct-Damage-Descriptions/blob/master/src/main/java/yeelp/distinctdamagedescriptions/event/calculation/ShieldBlockEvent.java)
+
+#### [UpdateAdaptiveResistanceEvent](https://github.com/yeelp/Distinct-Damage-Descriptions/blob/master/src/main/java/yeelp/distinctdamagedescriptions/event/calculation/UpdateAdaptiveResistanceEvent.java)
 
 ## Configurations
 
