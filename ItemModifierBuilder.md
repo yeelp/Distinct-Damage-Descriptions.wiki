@@ -1,4 +1,4 @@
-DDD's ItemModifierBuilder is used for creating modifiers that apply to item stacks. It can be used to modify item damage distirbutions, armor distributions and shield distributions.
+DDD's ItemModifierBuilder is used for creating modifiers that apply to item stacks. It can be used to modify item damage distributions, armor distributions and shield distributions.
 
 ### Importing the class
 It may be required to import the class to avoid any errors.
