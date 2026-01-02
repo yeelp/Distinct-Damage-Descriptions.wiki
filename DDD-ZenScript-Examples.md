@@ -302,7 +302,7 @@ mods.ddd.events.DDDEvents.onUpdateAdaptiveResistances(function(event as mods.ddd
 Whether True damage was inflicted or not, this will remove true damage from the map of damage a mob adapts to, preventing mobs from adapting to True damage.
 
 ## Enchantment Damage
-In this example, we'll have the Smite enchantment cause a weapon to do more radiant damage. This won't add extra damage; we'll just alter the damage it inflicts on hit. As of 1.7.0, this is better accomplished by using an [ItemModifierBuilder](https://github.com/yeelp/Distinct-Damage-Descriptions/wiki/ItemModifierBuilder) instead.
+In this example, we'll have the Smite enchantment cause a weapon to do more radiant damage. This won't add extra damage; we'll just alter the damage it inflicts on hit. As of 1.7.0, this is better accomplished by using an [ItemModifierBuilder](https://github.com/yeelp/Distinct-Damage-Descriptions/wiki/ItemModifierBuilder) instead. Check [below](#with-modifiers) for how you might do something like this using modifiers instead.
 
 We'll use DDD's [`DetermineDamageEvent`](https://github.com/yeelp/Distinct-Damage-Descriptions/wiki/IDetermineDamageEvent) to change the damage that gets inflicted if Smite is present. We'll effectively shift the item's damage distribution to be 20% "more" radiant damage per level of Smite.
 
@@ -393,3 +393,106 @@ In practice, let's say we enchant an Iron Sword (80% Slashing, 20% Piercing, 6 d
 |Total| 6 | 6 |
 
 Note the total damage didn't change, we just inflicted more radiant damage! Now Smite will destroy Zombies and Skeletons with ease given their default radiant weakness!
+
+### With Modifiers
+To accomplish this with modifiers, we need to create modifiers that alter the distribution per level of Smite. This does mean we need multiple modifiers, so lets write a function that does all the overhead for us.
+
+This function will need to know the level of Smite we are creating a modifier for. We also include an `upperBound` `bool` which will be a helpful tool for later.
+
+```zenscript
+#loader contenttweaker
+#modloaded distinctdamagedescriptions
+import mods.ddd.modifiers.ItemModifierBuilder;
+
+function registerSmiteEnchantmentModifier(level as int, upperBound as bool) {
+    ...
+}
+```
+
+Now we'll create an `ItemModifierBuilder`. We need to make sure the names of each of the modifiers are different, so we'll append the level we have to the name. We'll make sure it reallocates damage and it'll adjust the distribution's radiant weight by 20% per level of Smite. We use `min` to make sure it's bounded above at 100%, since distributions won't accept weights that exceed 1. We use the `level` argument we got as input to set the weight.
+
+```zenscript
+val builder = mods.ddd.modifiers.ItemModifierBuilder.createItemDamageModifier("smite"+level);
+builder.shouldReallocate = true;
+builder.setMod("radiant", min(1, 0.2*level));
+```
+
+Similar to the way mentioned above without modifiers, we iterate over all the enchantments on the item and look for Smite. We add an extra guard to avoid iterating over the enchantments if the item itself isn't enchanted.
+
+Notably, if we don't find Smite, we will have iterated through all the enchantments, so we can just return `false`, since the modifier doesn't apply since Smite isn't present.
+
+```zenscript
+builder.isModifierApplicable = function(stack) {
+    if(!stack.isEnchanted) {
+        return false;
+    }
+    for enchant in stack.enchantments {
+        if(enchant.definition.id == <enchantment:minecraft:smite>.id) {
+            ...
+        }
+    }
+    return false;
+};
+```
+
+Now we can get the level of the enchantment and can compare it to the `level` argument we received as input to our function.
+
+`return enchant.level == level;`
+
+But what if something is enchanted with something like Smite VI? None of our modifiers would apply since they look for a specific enchantment level. We can't use `>=` in our comparison because then Smite V would have the Smite I to Smite IV modifiers also apply. We would have to add an additional modifier for every possible Smite level beyond Smite V. This is where our `upperBound` input comes in. We can use that as an indication to check for *levels equal to or above* our input `level` to catch all other enchantment levels. But we will only use it for our Smite V modifier since any Smite level higher than Smite V should just reallocate 100% of the weight to radiant anyway, which our Smite V modifier does. So instead we can use a ternary statement; basically an in-line `if` statement.
+
+`return upperBound ? enchant.level >= level : enchant.level == level;`
+
+if `upperBound` is true, we'll return `enchant.level >= level`. Otherwise, we return `enchant.level == level`. Remember to call `build()` at the end!
+
+We then call our function 5 times, once for each Smite level. For Smite V, we change our `upperBound` input to be `true`.
+
+```zenscript
+registerSmiteEnchantmentModifier(1, false);
+registerSmiteEnchantmentModifier(2, false);
+registerSmiteEnchantmentModifier(3, false);
+registerSmiteEnchantmentModifier(4, false);
+registerSmiteEnchantmentModifier(5, true);
+```
+
+You could wrap these five calls in a `for` loop if you wanted, just make sure the last iteration sets the second argument to `true`.
+
+Our final script looks like this:
+
+```zenscript
+#loader contenttweaker
+#modloaded distinctdamagedescriptions
+import mods.ddd.modifiers.ItemModifierBuilder;
+
+function registerSmiteEnchantmentModifier(level as int, upperBound as bool) {
+    val builder = mods.ddd.modifiers.ItemModifierBuilder.createItemDamageModifier("smite"+level);
+    builder.shouldReallocate = true;
+    builder.setMod("radiant", min(1, 0.2*level));
+    builder.isModifierApplicable = function(stack) {
+        if(!stack.isEnchanted) {
+            return false;
+        }
+        for enchant in stack.enchantments {
+            if(enchant.definition.id == <enchantment:minecraft:smite>.id) {
+                return upperBound ? enchant.level >= level : enchant.level == level;
+            }
+        }
+        return false;
+    };
+    builder.build();
+}
+
+/*
+ * These register item damage modifiers that shift an item's distribution to be part radiant.
+ * The amount that the distribution reallocates depends on the level. (20% per level).
+ * Smite V also serves as an upper bound and checks for any Smite level that is V or higher.
+ * That way if an item has a Smite level higher than V, it still gets 100% of its distribution
+ * reallocated to being radiant. (Something like Quark's Ancient Tomes could allow Smite VI
+ * for example.)
+ */
+registerSmiteEnchantmentModifier(1, false);
+registerSmiteEnchantmentModifier(2, false);
+registerSmiteEnchantmentModifier(3, false);
+registerSmiteEnchantmentModifier(4, false);
+registerSmiteEnchantmentModifier(5, true);
+```
