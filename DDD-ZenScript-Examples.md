@@ -331,7 +331,7 @@ Now, we iterate over the enchantments on the item, and look for Smite. We can us
 ```zenscript
 for enchant in item.enchantments {
     if(enchant.definition.id == <enchantment:minecraft:smite>.id) {
-        val amount = min(1, 0.2*enchant.level);
+        val amount = Math.min(1.0, 0.2*enchant.level);
         ...
     }
 }
@@ -360,6 +360,7 @@ We'll add whatever imports we need and we're done! Our final script looks like t
 #modloaded distinctdamagedescriptions
 import crafttweaker.entity.IEntityLivingBase;
 import mods.ddd.events.DetermineDamageEvent;
+import crafttweaker.util.Math;
 
 mods.ddd.events.DDDEvents.onDetermineDamage(function(event as mods.ddd.events.DetermineDamageEvent) {
     if(event.attacker instanceof IEntityLivingBase) {
@@ -368,7 +369,7 @@ mods.ddd.events.DDDEvents.onDetermineDamage(function(event as mods.ddd.events.De
         if(!isNull(item) && item.isEnchanted) {
             for enchant in item.enchantments {
                 if(enchant.definition.id == <enchantment:minecraft:smite>.id) {
-                    val amount = min(1, 0.2*enchant.level);
+                    val amount = Math.min(1.0, 0.2*enchant.level);
                     var damage = 0;
                     for type in mods.ddd.damagetypes.IDDDDamageType.getAllTypes() {
                         if(event.getDamage(type) > 0) {
@@ -414,7 +415,7 @@ Now we'll create an `ItemModifierBuilder`. We need to make sure the names of eac
 ```zenscript
 val builder = mods.ddd.modifiers.ItemModifierBuilder.createItemDamageModifier("smite"+level);
 builder.shouldReallocate = true;
-builder.setMod("radiant", min(1, 0.2*level));
+builder.setMod("radiant", Math.min(1, 0.2*level));
 ```
 
 Similar to the way mentioned above without modifiers, we iterate over all the enchantments on the item and look for Smite. We add an extra guard to avoid iterating over the enchantments if the item itself isn't enchanted.
@@ -463,11 +464,12 @@ Our final script looks like this:
 #loader contenttweaker
 #modloaded distinctdamagedescriptions
 import mods.ddd.modifiers.ItemModifierBuilder;
+import crafttweaker.util.Math;
 
 function registerSmiteEnchantmentModifier(level as int, upperBound as bool) {
     val builder = mods.ddd.modifiers.ItemModifierBuilder.createItemDamageModifier("smite"+level);
     builder.shouldReallocate = true;
-    builder.setMod("radiant", min(1, 0.2*level));
+    builder.setMod("radiant", Math.min(1, 0.2*level));
     builder.isModifierApplicable = function(stack) {
         if(!stack.isEnchanted) {
             return false;
