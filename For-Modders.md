@@ -7,7 +7,7 @@ Getting DDD working in your project is the same as what you would do if you want
 Pretty much everything is accessible if you're working with DDD using Java since you have the whole project as a dependency. But here's a collection of things a modder is most likely to interact with: DDD's API, Events, Configurations and Registries.
 
 ## API
-DDD's API is primarily how you access all of DDD's [capabilities](#The-Different-Capabilities). DDD's API is broken down into two components: and [Accessor](#ddds-accessor) and a [Mutator](#ddds-mutator). The Accessor is the primary part you'd use; that's the one that has all the methods to access capabilities. The Mutator is used for registering custom capabilities.
+DDD's API is primarily how you access all of DDD's [capabilities](#The-Different-Capabilities). DDD's API is broken down into two components: an [Accessor](#ddds-accessor) and a [Mutator](#ddds-mutator). The Accessor is the primary part you'd use; that's the one that has all the methods to access capabilities. The Mutator is used for registering custom capabilities.
 
 DDD's API is accessed through its `DDDAPI` class, located in the `yeelp.distinctdamagedescriptions.api` package. The API is initialized during pre init. You then select which part of the API you're using. For example, accessing an IDamageDistribution using the API would look like
 ```java
