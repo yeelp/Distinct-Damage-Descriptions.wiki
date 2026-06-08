@@ -125,7 +125,7 @@ A Predefined Distribution has two methods that concern the actual distribution. 
 - If `getDamageDistribution` returns an empty `Optional`, then `getTypes` should return an empty `Set`.
 - Otherwise, `getDamageDistribution(src, target).get().getCategories()` should contain the same damage types as `getTypes(src, target)`.
 
-Both methods are provided in case some implementations differ slightly in getting applicable types versus getting a full damage distribution; i.e. some Predefined Distributions that build [`IDamageDistribution`](idamagedistribution) implementations on the fly - those would much rather return just the set of applicable types whenever that is the only information needed instead of building a `IDamageDistribution` implementation for the caller just for the caller to only get the types. However, in most instances, you may find your implementation looking like:
+Both methods are provided in case some implementations differ slightly in getting applicable types versus getting a full damage distribution; i.e. some Predefined Distributions that build [`IDamageDistribution`](#idamagedistribution) implementations on the fly - those would much rather return just the set of applicable types whenever that is the only information needed instead of building a `IDamageDistribution` implementation for the caller just for the caller to only get the types. However, in most instances, you may find your implementation looking like:
 ```java
 @Override
 public Set<DDDDamageType> getTypes(@Nonnull DamageSource src, @Nonnull EntityLivingBase target) {
