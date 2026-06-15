@@ -1,4 +1,4 @@
-This page documents formatting for the config file.
+This page documents formatting for the config file. It does not explain every config option, as the in game tooltips in the config menu should be more than sufficient. While the config file is large, it is encouraged to read what all the options do so you know how to config DDD exactly how you want it.
 
 # General Formatting.
 **Damage Types**: When referring to damage types in the config. They must be prepended with a `ddd_` prefix. Examples include `ddd_fire`, `ddd_force` etc. The exception is for slashing, piercing and bludgeoning. While they can be referred to with `ddd_slashing`, `ddd_piercing` and `ddd_bludgeoning`, you can use the following shorthand: `s` for slashing, `p` for piercing and `b` for bludgeoning. When part of the config mentions needing a damage type, it will always follow these rules.
