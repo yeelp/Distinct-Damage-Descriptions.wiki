@@ -1,6 +1,7 @@
 ## Main
 ### ![](https://raw.githubusercontent.com/yeelp/Distinct-Damage-Descriptions/master/src/main/resources/assets/distinctdamagedescriptions/textures/particle/resist_shield.png) [Home](https://github.com/yeelp/Distinct-Damage-Descriptions/wiki)
 ### ![](https://raw.githubusercontent.com/yeelp/Distinct-Damage-Descriptions/master/src/main/resources/assets/distinctdamagedescriptions/textures/particle/immunity_shield.png) [Config](https://github.com/yeelp/Distinct-Damage-Descriptions/wiki/Config)
+#### [Developer Mode](https://github.com/yeelp/Distinct-Damage-Descriptions/wiki/Config#developer-mode)
 ### ![](https://raw.githubusercontent.com/yeelp/Distinct-Damage-Descriptions/master/src/main/resources/assets/distinctdamagedescriptions/textures/particle/weakness_shield.png) [Damage Calculation Walkthrough](https://github.com/yeelp/Distinct-Damage-Descriptions/wiki/Damage-Calculations)
 ### Enchantments
 ##### - [Brute Force](https://github.com/yeelp/Distinct-Damage-Descriptions/wiki/Brute-Force)
