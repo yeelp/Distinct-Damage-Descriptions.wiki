@@ -46,4 +46,16 @@ The Attack info callback fires on Forge's `LivingAttackEvent`, after DDD perform
 The Hurt info callback fires on Forge's `LivingHurtEvent`, after DDD performs its usual [Hurt stage calculations](https://github.com/yeelp/Distinct-Damage-Descriptions/wiki/Damage-Calculations#hurt-stage). It will list the change in armor values the defender receives from their armor's Armor Distributions (also called Armor Effectiveness). It will then list the current damage (as other listeners to the event may change the damage).
 
 ### Damage
-The Damage info callback fires on Forge's `LivingDamageEvent`.
+The Damage info callback fires on Forge's `LivingDamageEvent`, after DDD performs its usual [Damage stage calculations](https://github.com/yeelp/Distinct-Damage-Descriptions/wiki/Damage-Calculations#damage-stage). It will list the final damage the damaged mob took after resistances and immunities.
+
+### Determine Damage
+The Determine Damage callback fires on DDD's [`DetermineDamageEvent`](https://github.com/yeelp/Distinct-Damage-Descriptions/wiki/For-Modders#determinedamageevent). It will list the breakdown of the classified damage.
+
+### Gather Defenses
+The Gather Defenses callback fires on DDD's [`GatherDefensesEvent`](https://github.com/yeelp/Distinct-Damage-Descriptions/wiki/For-Modders#gatherdefensesevent). It will list the current set of resistances and immunities the defending mob is using for this damage calculation.
+
+### Shield Block
+The Shield Block callback fires on DDD's [`ShieldBlockEvent`](https://github.com/yeelp/Distinct-Damage-Descriptions/wiki/For-Modders#shieldblockevent). It will list whether some other listener canceled the event, thus disabling shield blocking for this damage calculation. If not canceled, this callback will then list the currently used Shield Distribution's weights.
+
+### Update Adaptive Resistances
+The Update Adaptive Resistances callback fires on DDD's [`UpdateAdaptiveResistancesEvent`](https://github.com/yeelp/Distinct-Damage-Descriptions/wiki/For-Modders#updateadaptiveresistanceevent). It will list if the mob is adaptive (or was forced to adapt), or if the mob isn't adaptive or was forced to not adapt. If adaptability is the default behaviour for this mob (or was forced) and this mob did adapt, this callback will also list the types the mob adapted to.
