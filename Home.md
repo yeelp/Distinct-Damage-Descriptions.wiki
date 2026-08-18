@@ -20,3 +20,6 @@ To learn how these 4 main capabilities interact with one another, see the [Damag
 - [Mod Compatibility](https://github.com/yeelp/Distinct-Damage-Descriptions/wiki/Mod-Compatibility): To learn about mods that DDD has out of the box compatibility for. This is for mods that don't have dedicated integration features.
 - [Zen Script Examples](https://github.com/yeelp/Distinct-Damage-Descriptions/wiki/DDD-ZenScript-Examples): Covers some basic (and some niche) examples that use DDD's ZenScript integration. This should give an idea of how to use this integration.
 - [For Modders](https://github.com/yeelp/Distinct-Damage-Descriptions/wiki/For-Modders): Modders that want to build upon DDD or use DDD in their project, this page covers the API and other useful features.
+
+# This thing I'm looking for isn't on the wiki!
+If you're looking for some specific information on DDD and that information can't be found, first make sure' you've checked the whole wiki in case it is actually there. If it isn't, you can open an issue in the issue tracker.
