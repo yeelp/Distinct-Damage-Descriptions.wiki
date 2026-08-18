@@ -1,4 +1,4 @@
-DDD has compat with specific mods and other feature to enhance compatibility. This is not a list of mods that DDD specifically integrates with, this is a list of mods that DDD specifically has had compatibility added. Most mods should work fine with DDD, but if the mod adds or introduces new mechanics, those mechanics may somtimes be incompatible with DDD out of the box.
+DDD has compat with specific mods and other features to enhance compatibility. This is not a list of mods that DDD specifically integrates with, this is a list of mods that DDD specifically has had compatibility added. Most mods should work fine with DDD, but if the mod adds or introduces new mechanics, those mechanics may somtimes be incompatible with DDD out of the box.
 
 # Mods With Compat
 Some compat is noticeable during play, others are just exclusively to make DDD and whatever mod actually function together, and very little will be noticed during play other than "it just works".
